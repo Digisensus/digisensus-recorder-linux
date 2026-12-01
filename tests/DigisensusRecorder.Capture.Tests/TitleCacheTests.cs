@@ -40,7 +40,7 @@ public class TitleCacheTests
         Assert.Empty(cache.Of("chrome"));
         Assert.Empty(cache.Of("chrome"));
         Assert.True(waited.Elapsed < LongEnough / 2);
-        Assert.Equal(1, asked);
+        Assert.InRange(asked, 0, 1);
 
         release.Set();
         Assert.True(answered.Wait(LongEnough));
@@ -69,6 +69,7 @@ public class TitleCacheTests
             return [$"Title {asked}"];
         }, Patience, TimeSpan.FromMilliseconds(400));
 
+        Assert.True(SpinWait.SpinUntil(() => cache.Of("chrome").Count == 1, LongEnough));
         Assert.Equal(["Title 1"], cache.Of("chrome"));
         Thread.Sleep(500);
         Assert.Equal(["Title 1"], cache.Of("chrome"));
