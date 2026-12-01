@@ -1,0 +1,255 @@
+<UserControl x:Class="DigisensusRecorder.App.Sidebar"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:LibraryViewModel"
+             Background="{DynamicResource Palette.Sidebar}">
+    <UserControl.Resources>
+        <ControlTheme x:Key="RecordButton" TargetType="Button">
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="Surface" x:DataType="app:LibraryViewModel" Background="{DynamicResource Palette.Record}"
+                            BorderBrush="{DynamicResource Palette.Record}" BorderThickness="0" CornerRadius="12">
+                        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <StackPanel x:Name="Idle" Orientation="Horizontal">
+                                <Ellipse Width="12" Height="12" Fill="White" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{app:T 'Record'}" Foreground="White" />
+                            </StackPanel>
+                            <StackPanel x:Name="Running" Orientation="Horizontal" IsVisible="False">
+                                <Border Width="12" Height="12" CornerRadius="3" Background="{DynamicResource Palette.Record}" VerticalAlignment="Center"
+                                        Margin="0,0,10,0" />
+                                <TextBlock Text="{app:T 'Stop'}" Foreground="{DynamicResource Palette.RecordInk}" Margin="0,0,10,0" />
+                                <TextBlock Text="{Binding Recorder.ElapsedText}" Foreground="{DynamicResource Palette.RecordInk}" FontWeight="Medium" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^.Recording /template/ Border#Surface">
+                <Setter Property="Background" Value="{DynamicResource Palette.Card}" />
+                <Setter Property="BorderThickness" Value="2" />
+            </Style>
+            <Style Selector="^.Recording /template/ StackPanel#Idle">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^.Recording /template/ StackPanel#Running">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:disabled /template/ Border#Surface">
+                <Setter Property="Opacity" Value="0.6" />
+            </Style>
+        </ControlTheme>
+
+        <ControlTheme x:Key="DayButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="Surface" x:DataType="app:DayCellModel" Height="34" Background="Transparent" BorderBrush="Transparent"
+                            BorderThickness="1.5" CornerRadius="9">
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="Number" Text="{Binding Day}" FontSize="13" FontWeight="Medium" HorizontalAlignment="Center"
+                                       Foreground="{DynamicResource Palette.Ink}" />
+                            <ItemsControl x:Name="Dots" ItemsSource="{Binding Dots}" Foreground="{DynamicResource Palette.Accent}" Focusable="False"
+                                          Height="4" Margin="0,2,0,0" HorizontalAlignment="Center">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:Int32">
+                                        <Ellipse Width="4" Height="4" Margin="1,0" Fill="{Binding $parent[ItemsControl].Foreground}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^.HasCalls /template/ TextBlock#Number">
+                <Setter Property="FontWeight" Value="Bold" />
+            </Style>
+            <Style Selector="^.Future /template/ TextBlock#Number">
+                <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+            </Style>
+            <Style Selector="^.OtherMonth /template/ TextBlock#Number">
+                <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+            <Style Selector="^.Today /template/ Border#Surface">
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+            </Style>
+            <Style Selector="^.Selected /template/ Border#Surface">
+                <Setter Property="Background" Value="{DynamicResource Palette.Strong}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Strong}" />
+            </Style>
+            <Style Selector="^.Selected /template/ TextBlock#Number">
+                <Setter Property="Foreground" Value="{DynamicResource Palette.OnStrong}" />
+            </Style>
+            <Style Selector="^.Selected /template/ ItemsControl#Dots">
+                <Setter Property="Foreground" Value="{DynamicResource Palette.OnStrong}" />
+            </Style>
+        </ControlTheme>
+
+        <DataTemplate x:Key="FilterChip" DataType="app:FilterChipModel">
+            <ToggleButton Classes="Chip" IsChecked="{Binding IsOn, Mode=OneWay}" Click="ToggleChip">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="7" Height="7" Fill="{Binding Key, Converter={StaticResource TagBrush}}" Margin="0,0,5,0" VerticalAlignment="Center"
+                             IsVisible="{Binding IsTag}" />
+                    <TextBlock Text="{Binding Title}" />
+                    <TextBlock Text="{Binding Count}" FontWeight="Medium" Opacity="0.7" Margin="5,0,0,0"
+                               IsVisible="{Binding Count, Converter={StaticResource Shown}}" />
+                </StackPanel>
+            </ToggleButton>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.AccountLine.Wraps">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.AccountDetail">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+        </Style>
+        <Style Selector="TextBlock.AccountDetail.Link">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.You}" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Palette.Border}" BorderThickness="0,1,0,0" MinHeight="52" Padding="14,8">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="IconButton" Width="32" Height="32" FontSize="16" Content="{x:Static app:Glyph.Settings}"
+                        Click="OpenSettings" ToolTip.Tip="{app:T 'Settings (Ctrl+,)'}" VerticalAlignment="Center" />
+                <Button Classes="PlainButton" Padding="0" Background="Transparent" Click="OpenAccount" HorizontalContentAlignment="Stretch"
+                        ToolTip.Tip="{Binding AccountHelp}" AutomationProperties.Name="{Binding AccountHelp}">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Left" Width="28" Height="28" Margin="0,0,10,0" VerticalAlignment="Center">
+                            <Ellipse Fill="{DynamicResource Palette.Fill}" IsVisible="{Binding !BadgeIsLetter}" />
+                            <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Globe}" FontSize="12" Foreground="{DynamicResource Palette.Secondary}"
+                                       IsVisible="{Binding BadgeIsServer}" />
+                            <Path Classes="Sparkle" Width="13" Height="13" Fill="{DynamicResource Palette.Secondary}" IsVisible="{Binding BadgeIsSparkle}" />
+                            <Ellipse Fill="{DynamicResource Palette.AccentTint}" IsVisible="{Binding BadgeIsLetter}" />
+                            <TextBlock Text="{Binding BadgeLetter}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Palette.You}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding BadgeIsLetter}" />
+                        </Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Classes="AccountLine" Classes.Wraps="{Binding AccountWraps}" Text="{Binding AccountTitle}" FontSize="12"
+                                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="2" />
+                            <TextBlock Classes="AccountLine AccountDetail" Classes.Wraps="{Binding AccountWraps}"
+                                       Classes.Link="{Binding AccountDetailIsLink}" Text="{Binding AccountDetail}" FontSize="11" Margin="0,3,0,0"
+                                       TextTrimming="CharacterEllipsis" MaxLines="2"
+                                       IsVisible="{Binding AccountDetail, Converter={StaticResource Shown}}" />
+                            <ProgressBar Height="4" MinHeight="4" MinWidth="0" Margin="0,5,8,0" Minimum="0" Maximum="1"
+                                         Value="{Binding CreditFraction, Mode=OneWay}" Foreground="{DynamicResource Palette.Accent}"
+                                         Background="{DynamicResource Palette.Track}" BorderThickness="0" ToolTip.Tip="{Binding CreditHelp}"
+                                         IsVisible="{Binding ShowsCreditBar}" />
+                        </StackPanel>
+                    </DockPanel>
+                </Button>
+            </DockPanel>
+        </Border>
+
+        <ContentControl x:Name="PermissionHost" DockPanel.Dock="Bottom" Margin="10,0,10,8" Focusable="False" />
+
+        <StackPanel DockPanel.Dock="Top" Margin="14,12,14,10">
+            <Button Theme="{StaticResource RecordButton}" Classes.Recording="{Binding Recorder.IsRecording}" Click="ToggleRecording"
+                    ToolTip.Tip="{app:T 'Start or stop recording (Ctrl+R)'}" IsEnabled="{Binding !Recorder.IsBusy}" />
+            <Button x:Name="Devices" Classes="PlainButton" Height="28" Margin="0,4,0,0" Padding="8,0" Click="ShowDevices"
+                    HorizontalContentAlignment="Stretch" IsEnabled="{Binding !Recorder.IsRecording}" ToolTip.Tip="{Binding DevicesHint}"
+                    ToolTip.ShowOnDisabled="True">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Microphone}" FontSize="12"
+                               Foreground="{DynamicResource Palette.Secondary}" Margin="0,0,6,0" />
+                    <TextBlock DockPanel.Dock="Right" Classes="Icon" Text="{x:Static app:Glyph.ChevronDown}" FontSize="9"
+                               Foreground="{DynamicResource Palette.Secondary}" Margin="6,0,0,0" />
+                    <TextBlock FontSize="12" Foreground="{DynamicResource Palette.Secondary}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center">
+                        <Run Text="{Binding Recorder.MicName, Mode=OneWay}" /><Run Text=" + " /><Run Text="{Binding Recorder.SourceName, Mode=OneWay}" />
+                    </TextBlock>
+                </DockPanel>
+            </Button>
+        </StackPanel>
+
+        <Border DockPanel.Dock="Top" Classes="Card" Margin="10,0" Padding="10">
+            <StackPanel>
+                <DockPanel Margin="2,0,2,6">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Classes="DirectionalIconButton" Width="26" Height="26" FontSize="11" Content="{x:Static app:Glyph.ChevronLeft}"
+                                Click="PreviousMonth" ToolTip.Tip="{app:T 'Previous month'}" />
+                        <Button Classes="SoftButton" Content="{app:T 'Today'}" FontSize="12" FontWeight="SemiBold" Padding="8,2" Height="24"
+                                Click="ShowToday" />
+                        <Button Classes="DirectionalIconButton" Width="26" Height="26" FontSize="11" Content="{x:Static app:Glyph.ChevronRight}"
+                                Click="NextMonth" ToolTip.Tip="{app:T 'Next month'}" />
+                    </StackPanel>
+                    <TextBlock FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                        <Run Text="{Binding MonthName, Mode=OneWay}" FontWeight="Bold" /><Run Text=" " /><Run Text="{Binding MonthYear, Mode=OneWay}" Foreground="{DynamicResource Palette.Tertiary}" />
+                    </TextBlock>
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding WeekdaySymbols}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="7" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <TextBlock Text="{Binding}" Classes="Caption" HorizontalAlignment="Center" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <ItemsControl ItemsSource="{Binding Days}" Margin="0,2,0,0">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="7" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="app:DayCellModel">
+                            <Button Theme="{StaticResource DayButton}" IsEnabled="{Binding InMonth}" Click="ChooseDay" ToolTip.Tip="{Binding Label}"
+                                    Margin="0,0,0,1" Classes.HasCalls="{Binding HasCalls}" Classes.Future="{Binding IsFuture}"
+                                    Classes.OtherMonth="{Binding !InMonth}" Classes.Today="{Binding IsToday}" Classes.Selected="{Binding IsSelected}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="14,12">
+                <DockPanel Height="22">
+                    <Button DockPanel.Dock="Right" Classes="LinkButton" Click="ClearFilters" VerticalAlignment="Center" IsVisible="{Binding IsFiltering}">
+                        <TextBlock Text="{app:T 'Clear'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.You}" />
+                    </Button>
+                    <TextBlock Text="{app:T 'FILTER'}" Classes="Caption" VerticalAlignment="Center" />
+                </DockPanel>
+                <TextBlock Text="{app:T 'Filters appear once you have calls.'}" Classes="Tertiary" FontSize="12" Margin="0,10,0,0"
+                           IsVisible="{Binding HasNoSources}" />
+                <StackPanel Margin="0,10,0,0" IsVisible="{Binding HasSources}">
+                    <TextBlock Text="{app:T 'Source'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.Secondary}" Margin="0,0,0,6" />
+                    <ItemsControl ItemsSource="{Binding SourceChips}" ItemTemplate="{StaticResource FilterChip}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+                <StackPanel Margin="0,6,0,0" IsVisible="{Binding HasTags}">
+                    <TextBlock Text="{app:T 'Tags'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.Secondary}" Margin="0,0,0,6" />
+                    <ItemsControl ItemsSource="{Binding TagChips}" ItemTemplate="{StaticResource FilterChip}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

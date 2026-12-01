@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Digisensus Recorder
+Exec=digisensus-recorder
+Icon=com.digisensus.recorder
+Categories=AudioVideo;Audio;Recorder;
+StartupWMClass=com.digisensus.recorder
+Terminal=false

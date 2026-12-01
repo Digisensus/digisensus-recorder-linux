@@ -1,0 +1,22 @@
+{
+"A server on this PC, or a cloud API with your key.": "A server on this computer, or a cloud API with your key.",
+"Always ready in the system tray.": "Always ready in the top bar or panel.",
+"Auto-record is off. Click to record by hand.": "Auto-record is off. Record by hand from the icon's menu.",
+"Click the icon any time to record or open the app": "Use the icon's menu any time to record or open the app",
+"Digisensus Recorder lives in your system tray. Two last choices:": "Digisensus Recorder lives in your top bar or panel. Two last choices:",
+"Just record. Everything stays on this PC.": "Just record. Everything stays on this computer.",
+"Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Nothing leaves your computer. You can set up transcripts any time in Settings › Transcription & AI.",
+"On this PC": "On this computer",
+"Private, on your PC": "Private, on your computer",
+"Record any call on your PC": "Record any call on your computer",
+"Recording now. Click the icon to stop.": "Recording now. Stop from the icon's menu.",
+"Recordings stay audio only and nothing leaves this PC. Pick a service above whenever you want transcripts, summaries and tags.": "Recordings stay audio only and nothing leaves this computer. Pick a service above whenever you want transcripts, summaries and tags.",
+"Recordings stay in a folder on this PC. Nothing is uploaded unless you choose.": "Recordings stay in a folder on this computer. Nothing is uploaded unless you choose.",
+"Runs the app and draws its windows": "Runs the app and draws its windows, text and icons",
+"Show in File Explorer": "Show in Folder",
+"Starts quietly in the system tray.": "Starts quietly in the background.",
+"This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "This computer can't record one app at a time, so calls are recorded with all the sound it plays.",
+"This removes your email address and signs out every device. Recordings on this PC are not affected.": "This removes your email address and signs out every device. Recordings on this computer are not affected.",
+"When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "When the app checks for messages, it also sends an identifier derived from this computer, whether the app just started, the computer model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.",
+"Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack and other call apps. Telling others is up to you."
+}

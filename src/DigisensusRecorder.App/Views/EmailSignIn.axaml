@@ -1,0 +1,63 @@
+<UserControl x:Class="DigisensusRecorder.App.EmailSignIn"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:AccountViewModel"
+             Focusable="False">
+    <Panel>
+        <DockPanel VerticalAlignment="Top" IsVisible="{Binding IsSignedIn}">
+            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:WalkthroughGlyph.Completed}" FontSize="22"
+                       Foreground="{DynamicResource Palette.Good}" Margin="0,0,12,0" />
+            <StackPanel>
+                <TextBlock Text="{Binding SignedInTitle}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{app:T 'Transcripts and summaries use your free daily credit.'}" FontSize="13"
+                           Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap" Margin="0,3,0,0" />
+            </StackPanel>
+        </DockPanel>
+
+        <DockPanel VerticalAlignment="Top" IsVisible="{Binding IsWaiting}">
+            <ProgressBar DockPanel.Dock="Left" IsIndeterminate="True" Width="28" MinWidth="28" Height="4" Margin="0,8,12,0" VerticalAlignment="Top"
+                         Foreground="{DynamicResource Palette.Accent}" AutomationProperties.Name="{Binding WaitingTitle}" />
+            <StackPanel>
+                <TextBlock Text="{Binding WaitingTitle}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{app:T 'Open the link on any device and confirm your email address. The app signs in by itself; you can continue meanwhile.'}"
+                           FontSize="13" Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <Button x:Name="ResendButton" Classes="SoftButton" Content="{app:T 'Resend'}" Command="{Binding Resend}" FontSize="12"
+                            Margin="0,0,8,0" />
+                    <Button Classes="SoftButton" Content="{app:T 'Use Another Email'}" Command="{Binding Cancel}" FontSize="12" />
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
+
+        <StackPanel IsVisible="{Binding IsSigningIn}">
+            <TextBlock x:Name="Heading" Text="{app:T 'Your email'}" FontSize="13" FontWeight="SemiBold" Margin="0,0,0,12" IsVisible="False" />
+            <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto">
+                <Panel x:Name="EmailField">
+                    <TextBox x:Name="Email" Classes="SettingsField" MinHeight="32" KeyDown="SendOnEnter" Text="{Binding Form.Email}"
+                             AutomationProperties.Name="{app:T 'Email'}" />
+                    <TextBlock Classes="Prompt" Text="{app:T 'you@example.com'}"
+                               IsVisible="{Binding #Email.Text, Converter={StaticResource Hidden}}" />
+                </Panel>
+                <Panel x:Name="InviteField">
+                    <TextBox x:Name="Invite" Classes="SettingsField" MinHeight="32" KeyDown="SendOnEnter" Text="{Binding Form.InviteCode}"
+                             AutomationProperties.Name="{app:T 'Invite code'}" />
+                    <TextBlock Classes="Prompt" Text="{app:T 'Invite code (optional)'}"
+                               IsVisible="{Binding #Invite.Text, Converter={StaticResource Hidden}}" />
+                </Panel>
+                <Button x:Name="SendButton" Classes="SmallAccentButton" Content="{app:T 'Send Sign-in Link'}"
+                        Command="{Binding Send}" IsEnabled="{Binding CanSend}" />
+            </Grid>
+            <CheckBox x:Name="Accept" IsChecked="{Binding Form.AcceptedTerms}" Margin="0,12,0,0">
+                <TextBlock x:Name="TermsAcceptance" FontSize="12" Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap" />
+            </CheckBox>
+            <Panel Margin="0,10,0,0">
+                <TextBlock FontSize="12" Foreground="{DynamicResource Palette.Tertiary}" TextWrapping="Wrap" Text="{Binding Message}"
+                           AutomationProperties.LiveSetting="Polite" IsVisible="{Binding Message, Converter={StaticResource Shown}}" />
+                <TextBlock FontSize="12" Foreground="{DynamicResource Palette.Tertiary}" TextWrapping="Wrap"
+                           Text="{app:T 'No password. Open the link on any device and the app signs in by itself.'}"
+                           IsVisible="{Binding Message, Converter={StaticResource Hidden}}" />
+            </Panel>
+        </StackPanel>
+    </Panel>
+</UserControl>

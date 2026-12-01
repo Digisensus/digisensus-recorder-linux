@@ -1,0 +1,49 @@
+<UserControl x:Class="DigisensusRecorder.App.OwnServiceSection"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:OwnServiceViewModel">
+    <StackPanel>
+        <TextBlock Classes="SectionTitle" Text="{Binding Header}" />
+        <Border Classes="Card">
+            <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                <app:SettingsRow Title="{app:T 'Service'}">
+                    <ComboBox Classes="PopUp" SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}"
+                              Width="300" ItemsSource="{Binding Services}" SelectedValue="{Binding PresetId}"
+                              AutomationProperties.Name="{app:T 'Service'}" />
+                </app:SettingsRow>
+                <app:SettingsRow Title="{app:T 'Server address'}" IsVisible="{Binding HasFixedServer}">
+                    <TextBox Classes="SelectableText" Width="300" Text="{Binding FixedServer, Mode=OneWay}" ToolTip.Tip="{Binding FixedServer}"
+                             Foreground="{DynamicResource Palette.Secondary}" />
+                </app:SettingsRow>
+                <app:SettingsRow Title="{app:T 'Server address'}" Detail="{Binding ServerHint}" IsVisible="{Binding !HasFixedServer}">
+                    <Panel Width="300">
+                        <TextBox x:Name="Server" Classes="SettingsField" Text="{Binding Server}" LostFocus="CommitServer"
+                                 KeyDown="CommitServerOnEnter" AutomationProperties.Name="{app:T 'Server address'}" />
+                        <TextBlock Classes="Prompt" Text="{Binding AddressPrompt}"
+                                   IsVisible="{Binding #Server.Text, Converter={StaticResource Hidden}}" />
+                    </Panel>
+                </app:SettingsRow>
+                <app:SettingsRow Title="{app:T 'API key'}">
+                    <app:KeyBox Width="300" Password="{Binding ApiKey}" Prompt="{Binding KeyPrompt}" />
+                </app:SettingsRow>
+                <app:SettingsRow Title="{Binding ModelLabel}" Detail="{Binding ModelHint}">
+                    <Panel Width="300">
+                        <ComboBox Classes="PopUp" SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}"
+                                  HorizontalAlignment="Stretch" ItemsSource="{Binding ModelEntries}" SelectedValue="{Binding Model}"
+                                  AutomationProperties.Name="{Binding ModelLabel}" IsVisible="{Binding !IsUnlisted}" />
+                        <Panel IsVisible="{Binding IsUnlisted}">
+                            <TextBox x:Name="ModelName" Classes="SettingsField" Text="{Binding Model}"
+                                     AutomationProperties.Name="{Binding ModelLabel}" />
+                            <TextBlock Classes="Prompt" Text="{Binding ModelPrompt}"
+                                       IsVisible="{Binding #ModelName.Text, Converter={StaticResource Hidden}}" />
+                        </Panel>
+                    </Panel>
+                </app:SettingsRow>
+                <app:SettingsRow Detail="{Binding Status}">
+                    <Button Classes="SoftButton" Content="{app:T 'Test Connection'}" Click="TestConnection" />
+                </app:SettingsRow>
+            </app:DividedStack>
+        </Border>
+    </StackPanel>
+</UserControl>

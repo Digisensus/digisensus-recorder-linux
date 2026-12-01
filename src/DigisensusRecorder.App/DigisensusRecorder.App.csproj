@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>digisensus-recorder</AssemblyName>
+    <RootNamespace>DigisensusRecorder.App</RootNamespace>
+    <AssemblyVersion>$(Version).$(AppBuild)</AssemblyVersion>
+    <FileVersion>$(Version).$(AppBuild)</FileVersion>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+    <UpdatePublicKey Condition="'$(UpdatePublicKey)' == ''">ao+z4rVHRqn02vrSOv3prdq6BAN/fXRo3zoMTRX3k90=</UpdatePublicKey>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdatePublicKey" Value="$(UpdatePublicKey)" />
+    <AssemblyAttribute Include="System.Runtime.Versioning.UnsupportedOSPlatformAttribute">
+      <_Parameter1>windows</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.0" />
+    <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
+    <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="72.1.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="Language\LinuxStrings\*.json" LogicalName="LinuxStrings.%(Filename).json" WithCulture="false" />
+    <None Update="Licenses\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\NOTICE" Link="Licenses\DigisensusRecorder-NOTICE.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\LICENSE" Link="Licenses\DigisensusRecorder-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(Shared)DigisensusRecorder.Audio/DigisensusRecorder.Audio.csproj" />
+    <ProjectReference Include="$(Shared)DigisensusRecorder.Core/DigisensusRecorder.Core.csproj" />
+    <ProjectReference Include="$(Shared)DigisensusRecorder.Cli/DigisensusRecorder.Cli.csproj" />
+    <ProjectReference Include="..\DigisensusRecorder.Capture\DigisensusRecorder.Capture.csproj" />
+  </ItemGroup>
+
+</Project>

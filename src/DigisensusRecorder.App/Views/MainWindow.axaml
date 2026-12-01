@@ -1,0 +1,50 @@
+<Window x:Class="DigisensusRecorder.App.MainWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:DigisensusRecorder.App"
+        x:DataType="app:LibraryViewModel"
+        Title="Digisensus Recorder" Width="1240" Height="800" MinWidth="760" MinHeight="500"
+        Icon="/Assets/AppIcon.png" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource Palette.Canvas}" Foreground="{DynamicResource Palette.Ink}" FontSize="13">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="28*" MinWidth="236" MaxWidth="300" />
+            <ColumnDefinition Width="34*" MinWidth="236" MaxWidth="420" />
+            <ColumnDefinition Width="62*" MinWidth="280" />
+        </Grid.ColumnDefinitions>
+
+        <app:Sidebar x:Name="SidebarView" Grid.Column="0" />
+
+        <Border Grid.Column="1" BorderBrush="{DynamicResource Palette.Border}" BorderThickness="1,0,1,0">
+            <app:CallListView />
+        </Border>
+
+        <Grid Grid.Column="2">
+            <app:LiveRecordingView IsVisible="{Binding ShowsLiveView}" />
+            <app:CallDetailView x:Name="DetailView" DataContext="{Binding Detail}" IsVisible="{Binding $parent[Window].((app:LibraryViewModel)DataContext).ShowsDetail}" />
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" IsVisible="{Binding ShowsNoSelection}">
+                <TextBlock Text="{app:T 'No call selected'}" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{app:T 'Pick a call from the list.'}" Classes="Secondary" Margin="0,8,0,0" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <Border x:Name="SettingsHostFrame" Grid.Column="1" Grid.ColumnSpan="2" Background="{DynamicResource Palette.Canvas}"
+                BorderBrush="{DynamicResource Palette.Border}" BorderThickness="1,0,0,0" IsVisible="False">
+            <ContentControl x:Name="SettingsHost" Focusable="False" />
+        </Border>
+
+        <Grid x:Name="TrialPromptHost" Grid.ColumnSpan="3" IsVisible="False" KeyboardNavigation.TabNavigation="Cycle">
+            <Border Background="#73000000" />
+            <app:TrialPromptView x:Name="TrialPromptCard" />
+        </Grid>
+
+        <ContentControl x:Name="BannerHost" Grid.ColumnSpan="3" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        Focusable="False" IsVisible="False" Opacity="0">
+            <ContentControl.Transitions>
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </ContentControl.Transitions>
+        </ContentControl>
+    </Grid>
+</Window>

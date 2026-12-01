@@ -1,0 +1,43 @@
+<UserControl x:Class="DigisensusRecorder.App.SettingsPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:SettingsViewModel"
+             Background="{DynamicResource Palette.Canvas}" Foreground="{DynamicResource Palette.Ink}" FontSize="13">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="24,10,24,12">
+            <DockPanel>
+                <Button x:Name="DoneButton" DockPanel.Dock="Right" Classes="SoftButton" Content="{app:T 'Done'}" Click="Done"
+                        VerticalAlignment="Center" />
+                <TextBlock Text="{app:T 'Settings'}" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+            </DockPanel>
+            <Border Classes="SegmentBar" Margin="0,10,0,0">
+                <UniformGrid Rows="1">
+                    <RadioButton Classes="Segment" Content="{app:T 'General'}"
+                                 IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.General}}" />
+                    <RadioButton Classes="Segment" Content="{app:T 'Transcription &amp; AI'}"
+                                 IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.AI}}" />
+                    <RadioButton Classes="Segment" Content="{app:T 'Advanced'}"
+                                 IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.Advanced}}" />
+                    <RadioButton Classes="Segment" Content="{app:T 'License'}"
+                                 IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.License}}" />
+                </UniformGrid>
+            </Border>
+        </StackPanel>
+        <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Palette.Border}" />
+        <Panel>
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.General}}">
+                <app:GeneralSettingsPane DataContext="{Binding General}" />
+            </Panel>
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.AI}}">
+                <app:AISettingsPane DataContext="{Binding AI}" />
+            </Panel>
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.Advanced}}">
+                <app:AdvancedSettingsPane x:Name="AdvancedPane" DataContext="{Binding Advanced}" />
+            </Panel>
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.License}}">
+                <app:LicenseSettingsPane DataContext="{Binding License}" />
+            </Panel>
+        </Panel>
+    </DockPanel>
+</UserControl>

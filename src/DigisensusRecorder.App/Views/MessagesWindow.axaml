@@ -1,0 +1,64 @@
+<Window x:Class="DigisensusRecorder.App.MessagesWindow"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:DigisensusRecorder.App"
+        Title="{app:T 'Messages'}" Width="900" Height="620" MinWidth="640" MinHeight="420" Icon="/Assets/AppIcon.png"
+        WindowStartupLocation="CenterScreen" Background="{DynamicResource Palette.Canvas}" Foreground="{DynamicResource Palette.Ink}" FontSize="13">
+    <Window.Resources>
+        <ControlTheme x:Key="MessageItem" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8"
+                            Margin="6,1" Padding="8,2">
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="Background" Value="{DynamicResource Palette.Track}" />
+            </Style>
+            <Style Selector="^:selected">
+                <Setter Property="Background" Value="{DynamicResource Palette.Card}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Border}" />
+            </Style>
+        </ControlTheme>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" MinWidth="220" MaxWidth="340" />
+            <ColumnDefinition Width="*" MinWidth="360" />
+        </Grid.ColumnDefinitions>
+        <Border Background="{DynamicResource Palette.Sidebar}" BorderBrush="{DynamicResource Palette.Border}" BorderThickness="0,0,1,0">
+            <Grid>
+                <TextBlock x:Name="NoMessages" Text="{app:T 'No messages yet.'}" Classes="Tertiary" HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+                <ListBox x:Name="List" Background="Transparent" BorderThickness="0" Padding="0,6" SelectionChanged="Choose"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerTheme="{StaticResource MessageItem}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="app:MessageRow">
+                            <DockPanel Margin="2,5">
+                                <Ellipse DockPanel.Dock="Left" Width="7" Height="7" Fill="{DynamicResource Palette.Accent}" Margin="0,6,8,0" VerticalAlignment="Top"
+                                         Opacity="{Binding UnreadOpacity}" />
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="{Binding Weight}" TextWrapping="Wrap" MaxLines="2"
+                                               TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Summary}" FontSize="12" Classes="Secondary" MaxLines="2" TextTrimming="CharacterEllipsis"
+                                               Margin="0,2,0,0" IsVisible="{Binding Summary, Converter={StaticResource Shown}}" />
+                                    <TextBlock Text="{Binding Date}" FontSize="11" Classes="Tertiary" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+        <Grid Grid.Column="1">
+            <TextBlock x:Name="Hint" Classes="Tertiary" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            <ScrollViewer x:Name="Reader" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" IsVisible="False" />
+        </Grid>
+    </Grid>
+</Window>

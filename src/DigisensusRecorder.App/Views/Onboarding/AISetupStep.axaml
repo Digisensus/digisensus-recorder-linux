@@ -1,0 +1,207 @@
+<UserControl x:Class="DigisensusRecorder.App.AISetupStep"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:OnboardingFlow">
+    <UserControl.Resources>
+        <ControlTheme x:Key="Option" TargetType="RadioButton">
+            <Setter Property="MinHeight" Value="118" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid Background="Transparent">
+                        <Border x:Name="Surface" Background="{DynamicResource Palette.Card}" BorderBrush="{DynamicResource Palette.Border}"
+                                BorderThickness="1" CornerRadius="12" />
+                        <Grid Margin="14">
+                            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                            <Grid Width="16" Height="16" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Ellipse x:Name="Ring" Stroke="{DynamicResource Palette.Tertiary}" StrokeThickness="1.5" Opacity="0.6" />
+                                <Ellipse x:Name="Chosen" Stroke="{DynamicResource Palette.Accent}" StrokeThickness="5" IsVisible="False" />
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#Surface">
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+                <Setter Property="BorderThickness" Value="2" />
+            </Style>
+            <Style Selector="^:checked /template/ Ellipse#Ring">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^:checked /template/ Ellipse#Chosen">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#Surface">
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <Style Selector="TextBlock.OptionTitle">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,22,0" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.OptionDetail">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style Selector="TextBlock.OptionTag">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+        </Style>
+        <Style Selector="TextBlock.ColumnTitle">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+        </Style>
+        <Style Selector="TextBlock.Quiet">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Styles>
+    <Grid Margin="56,0,56,0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MaxHeight="194" />
+        </Grid.RowDefinitions>
+        <TextBlock Text="{app:T 'Transcripts &amp; summaries'}" FontSize="28" FontWeight="Bold" />
+        <TextBlock Grid.Row="1" Text="{app:T 'Optional. Turn recordings into searchable text and short summaries.'}" FontSize="15"
+                   Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap" Margin="0,6,0,0" />
+
+        <Grid Grid.Row="2" Margin="-6,18,-6,0" ColumnDefinitions="*,196,196">
+            <RadioButton Theme="{StaticResource Option}" Margin="6,0"
+                         IsChecked="{Binding AIChoice, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:AIChoice.Account}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Classes="OptionTag" Text="{app:T 'RECOMMENDED'}" Foreground="{DynamicResource Palette.You}" />
+                    <StackPanel>
+                        <TextBlock Classes="OptionTitle" Text="{Binding AccountLabel}" />
+                        <TextBlock Classes="OptionDetail" Text="{Binding AccountOffer}" />
+                    </StackPanel>
+                </DockPanel>
+            </RadioButton>
+            <RadioButton Grid.Column="1" Theme="{StaticResource Option}" Margin="6,0"
+                         IsChecked="{Binding AIChoice, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:AIChoice.Own}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Classes="OptionTag" Text="{app:T 'FOR ADVANCED USERS'}" />
+                    <StackPanel>
+                        <TextBlock Classes="OptionTitle" Text="{Binding OwnLabel}" />
+                        <TextBlock Classes="OptionDetail" Text="{app:T 'A server on this PC, or a cloud API with your key.'}" />
+                    </StackPanel>
+                </DockPanel>
+            </RadioButton>
+            <RadioButton Grid.Column="2" Theme="{StaticResource Option}" Margin="6,0"
+                         IsChecked="{Binding AIChoice, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:AIChoice.Skip}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Bottom" Classes="OptionTag" Text="{app:T 'NO AI'}" />
+                    <StackPanel>
+                        <TextBlock Classes="OptionTitle" Text="{app:T 'Not now'}" />
+                        <TextBlock Classes="OptionDetail" Text="{app:T 'Just record. Everything stays on this PC.'}" />
+                    </StackPanel>
+                </DockPanel>
+            </RadioButton>
+        </Grid>
+
+        <Border Grid.Row="3" Classes="Card" Padding="20,18" Margin="0,18,0,0">
+            <Grid>
+                <Grid IsVisible="{Binding AIChoice, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:AIChoice.Account}}">
+                    <StackPanel IsVisible="{Binding OffersTrial}">
+                        <Border Classes="SegmentBar" HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton Classes="Segment" Content="{app:T 'Try first, sign in later'}" IsChecked="{Binding TriesFirst}" />
+                                <RadioButton Classes="Segment" Content="{app:T 'Sign in now'}" IsChecked="{Binding SignsInNow}" />
+                            </StackPanel>
+                        </Border>
+                        <app:EmailSignIn DataContext="{Binding Account}" Margin="0,12,0,0"
+                                         IsVisible="{Binding $parent[app:AISetupStep].((app:OnboardingFlow)DataContext).SignsInNow}" />
+                        <StackPanel Margin="0,12,0,0" IsVisible="{Binding TriesFirst}">
+                            <TextBlock Text="{Binding TrialLead}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding TrialPrivacy}" FontSize="12" Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap"
+                                       Margin="0,6,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    <app:EmailSignIn DataContext="{Binding Account}" ShowsHeading="True"
+                                     IsVisible="{Binding !$parent[app:AISetupStep].((app:OnboardingFlow)DataContext).OffersTrial}" />
+                </Grid>
+
+                <StackPanel IsVisible="{Binding AIChoice, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:AIChoice.Own}}">
+                    <Grid ColumnDefinitions="Auto,12,170,12,*,12,140" RowDefinitions="Auto,8,Auto,8,Auto">
+                        <TextBlock Grid.Column="2" Classes="ColumnTitle" Text="{app:T 'Service'}" />
+                        <TextBlock Grid.Column="4" Classes="ColumnTitle" Text="{app:T 'Server address'}" />
+                        <TextBlock Grid.Column="6" Classes="ColumnTitle" Text="{app:T 'API key'}" />
+
+                        <StackPanel Grid.Row="2" VerticalAlignment="Center">
+                            <TextBlock Text="{app:T 'Transcription'}" FontSize="13" FontWeight="SemiBold" />
+                            <TextBlock Text="{app:T 'ASR'}" FontSize="11" Foreground="{DynamicResource Palette.Tertiary}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <ComboBox Grid.Row="2" Grid.Column="2" Classes="PopUp" HorizontalAlignment="Stretch" ItemsSource="{Binding TranscriptionService.Services}"
+                                  SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}" SelectedValue="{Binding TranscriptionService.PresetId}" AutomationProperties.Name="{app:T 'Service'}" />
+                        <Grid Grid.Row="2" Grid.Column="4">
+                            <TextBlock Classes="Quiet" Text="{Binding TranscriptionService.FixedServerHost}"
+                                       ToolTip.Tip="{Binding TranscriptionService.FixedServer}" IsVisible="{Binding TranscriptionService.HasFixedServer}" />
+                            <Grid IsVisible="{Binding !TranscriptionService.HasFixedServer}">
+                                <TextBox x:Name="TranscriptionServer" Classes="SettingsField" Text="{Binding TranscriptionService.Server}"
+                                         AutomationProperties.Name="{app:T 'Server address'}" />
+                                <TextBlock Classes="Prompt" Text="{Binding TranscriptionService.AddressPrompt}"
+                                           IsVisible="{Binding #TranscriptionServer.Text, Converter={StaticResource Hidden}}" />
+                            </Grid>
+                        </Grid>
+                        <app:KeyBox Grid.Row="2" Grid.Column="6" Password="{Binding TranscriptionService.ApiKey, Mode=TwoWay}"
+                                    Prompt="{Binding TranscriptionService.KeyPrompt}" />
+
+                        <StackPanel Grid.Row="4" VerticalAlignment="Center">
+                            <TextBlock Text="{app:T 'Summaries'}" FontSize="13" FontWeight="SemiBold" />
+                            <TextBlock Text="{app:T 'LLM'}" FontSize="11" Foreground="{DynamicResource Palette.Tertiary}" Margin="0,1,0,0" />
+                        </StackPanel>
+                        <ComboBox Grid.Row="4" Grid.Column="2" Classes="PopUp" HorizontalAlignment="Stretch" ItemsSource="{Binding SummaryService.Services}"
+                                  SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}" SelectedValue="{Binding SummaryService.PresetId}" AutomationProperties.Name="{app:T 'Service'}" />
+                        <Grid Grid.Row="4" Grid.Column="4">
+                            <TextBlock Classes="Quiet" Text="{Binding SummaryService.FixedServerHost}" ToolTip.Tip="{Binding SummaryService.FixedServer}"
+                                       IsVisible="{Binding SummaryService.HasFixedServer}" />
+                            <Grid IsVisible="{Binding !SummaryService.HasFixedServer}">
+                                <TextBox x:Name="SummaryServer" Classes="SettingsField" Text="{Binding SummaryService.Server}"
+                                         AutomationProperties.Name="{app:T 'Server address'}" />
+                                <TextBlock Classes="Prompt" Text="{Binding SummaryService.AddressPrompt}"
+                                           IsVisible="{Binding #SummaryServer.Text, Converter={StaticResource Hidden}}" />
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="4" Grid.Column="6">
+                            <TextBlock Classes="Quiet" Text="{app:T 'Same key as above'}" IsVisible="{Binding SummaryUsesTranscriptionKey}" />
+                            <app:KeyBox Password="{Binding SummaryService.ApiKey, Mode=TwoWay}" Prompt="{Binding SummaryService.KeyPrompt}"
+                                        IsVisible="{Binding !SummaryUsesTranscriptionKey}" />
+                        </Grid>
+                    </Grid>
+                    <DockPanel Margin="0,12,0,0">
+                        <Button DockPanel.Dock="Left" Classes="SoftButton" Content="{app:T 'Test Connection'}" Click="TestConnection"
+                                IsEnabled="{Binding CanTestConnection}" VerticalAlignment="Top" Margin="0,0,12,0" />
+                        <TextBlock Text="{Binding ConnectionStatus}" FontSize="12" Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap"
+                                   MaxHeight="34" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                </StackPanel>
+
+                <DockPanel VerticalAlignment="Center"
+                           IsVisible="{Binding AIChoice, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:AIChoice.Skip}}">
+                    <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="10" Background="{DynamicResource Palette.Fill}" Margin="0,0,16,0">
+                        <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Microphone}" FontSize="18"
+                                   Foreground="{DynamicResource Palette.Secondary}" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{app:T 'Recording only'}" FontSize="14" FontWeight="SemiBold" />
+                        <TextBlock Text="{app:T 'Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription &amp; AI.'}" FontSize="13"
+                                   Foreground="{DynamicResource Palette.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    </StackPanel>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

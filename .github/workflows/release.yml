@@ -1,0 +1,68 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  appimage:
+    name: AppImage (${{ matrix.rid }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [linux-x64, linux-arm64]
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+      DOTNET_NOLOGO: 1
+      AVALONIA_TELEMETRY_OPTOUT: 1
+      RID: ${{ matrix.rid }}
+      UPDATE_PUBLIC_KEY: ${{ vars.UPDATE_PUBLIC_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Packaging tools
+        run: |
+          if ! command -v mksquashfs >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends squashfs-tools
+          fi
+
+      - name: Version
+        run: |
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Directory.Build.props"
+            exit 1
+          fi
+
+      - name: Tests
+        if: matrix.rid == 'linux-x64'
+        run: dotnet test -c Release
+
+      - name: AppImage
+        run: ./package.sh
+
+      - name: The AppImage runs
+        if: matrix.rid == 'linux-x64'
+        run: |
+          usage="$(APPIMAGE_EXTRACT_AND_RUN=1 dist/Digisensus-Recorder-*-linux-x64.AppImage recorder 2>&1 || true)"
+          echo "$usage"
+          grep -q "Usage: recorder" <<< "$usage"
+
+      - name: Upload the AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: appimage-${{ matrix.rid }}
+          path: dist/Digisensus-Recorder-*.AppImage
+          if-no-files-found: error

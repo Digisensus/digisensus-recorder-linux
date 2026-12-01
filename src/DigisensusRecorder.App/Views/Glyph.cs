@@ -1,0 +1,52 @@
+namespace DigisensusRecorder.App;
+
+public static class Glyph
+{
+    public const string Phone = "";
+    public const string Video = "";
+    public const string Microphone = "";
+    public const string Folder = "";
+    public const string More = "";
+    public const string Settings = "";
+    public const string Search = "";
+    public const string Play = "";
+    public const string Pause = "";
+    public const string ChevronLeft = "";
+    public const string ChevronRight = "";
+    public const string ChevronDown = "";
+    public const string ChevronUp = "";
+    public const string Edit = "";
+    public const string Delete = "";
+    public const string Calendar = "";
+    public const string Tag = "";
+    public const string Copy = "";
+    public const string Share = "";
+    public const string Check = "";
+    public const string Close = "";
+    public const string Add = "";
+    public const string Warning = "";
+    public const string Info = "";
+    public const string Refresh = "";
+    public const string Link = "";
+    public const string Mail = "";
+    public const string Person = "";
+    public const string Download = "";
+    public const string Document = "";
+    public const string Bolt = "";
+    public const string Megaphone = "";
+    public const string Record = "";
+    public const string Saved = "";
+    public const string HangUp = "";
+    public const string Updated = "";
+    public const string Speaker = "";
+    public const string Bell = "";
+    public const string Lock = "";
+    public const string Globe = "";
+    public const string Clock = "";
+    public const string List = "";
+    public const string Send = "";
+    public const string Invite = "";
+    public const string Chat = "";
+    public const string Free = "";
+    public const string Verified = "";
+}

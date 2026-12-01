@@ -1,0 +1,171 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:app="using:DigisensusRecorder.App">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <app:IsValue x:Key="IsValue" />
+            <app:ShownIfValue x:Key="ShownIfValue" />
+            <app:ShownIfValue x:Key="HiddenIfValue" Inverted="True" />
+            <FontFamily x:Key="Monospaced">DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, Ubuntu Mono, monospace</FontFamily>
+
+            <ControlTheme x:Key="{x:Type app:SettingsRow}" TargetType="app:SettingsRow">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Grid Margin="16,10" MinHeight="26" Background="Transparent" ColumnDefinitions="*,Auto">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="TitleText" Classes="RowTitle" Text="{TemplateBinding Title}"
+                                           IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <TextBlock x:Name="DetailText" Classes="RowDetail" Text="{TemplateBinding Detail}" Margin="0,2,0,0"
+                                           IsVisible="{TemplateBinding Detail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            </StackPanel>
+                            <ContentPresenter Grid.Column="1" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              VerticalAlignment="Center" Margin="16,0,0,0" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:disabled /template/ TextBlock#TitleText">
+                    <Setter Property="Opacity" Value="0.5" />
+                </Style>
+                <Style Selector="^:disabled /template/ TextBlock#DetailText">
+                    <Setter Property="Opacity" Value="0.5" />
+                </Style>
+            </ControlTheme>
+
+            <DataTemplate x:Key="PopUpEntry" x:DataType="app:PopUpEntry">
+                <Panel>
+                    <TextBlock Classes.PopUpHeader="{Binding IsHeader}" Text="{Binding Title}" TextTrimming="CharacterEllipsis"
+                               IsVisible="{Binding !IsSeparator}" />
+                    <Border Height="1" MinWidth="80" Margin="0,3" Background="{DynamicResource Palette.Border}" IsVisible="{Binding IsSeparator}" />
+                </Panel>
+            </DataTemplate>
+
+            <ControlTheme x:Key="PopUpEntryContainer" TargetType="ComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"
+                          x:DataType="app:PopUpEntry">
+                <Setter Property="IsEnabled" Value="{Binding IsItem}" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="PopUp" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="ItemTemplate" Value="{StaticResource PopUpEntry}" />
+                <Setter Property="ItemContainerTheme" Value="{StaticResource PopUpEntryContainer}" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="SettingsField" TargetType="TextBox" BasedOn="{StaticResource Field}">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="MinHeight" Value="30" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Style Selector="^:disabled">
+                    <Setter Property="Opacity" Value="0.5" />
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme x:Key="SettingsKeyField" TargetType="TextBox" BasedOn="{StaticResource SettingsField}">
+                <Setter Property="PasswordChar" Value="•" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="SelectableText" TargetType="TextBox" BasedOn="{StaticResource PlainTextBox}">
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="CaretBrush" Value="Transparent" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="SmallStrongButton" TargetType="Button" BasedOn="{StaticResource StrongButton}">
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Padding" Value="16,0" />
+                <Setter Property="FontSize" Value="13" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="SmallAccentButton" TargetType="Button" BasedOn="{StaticResource SmallStrongButton}">
+                <Setter Property="Background" Value="{DynamicResource Palette.Accent}" />
+                <Setter Property="Foreground" Value="White" />
+            </ControlTheme>
+
+            <ControlTheme x:Key="DangerLink" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+                <Setter Property="Foreground" Value="{DynamicResource Palette.RecordInk}" />
+                <Setter Property="FontSize" Value="14" />
+            </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="app|SettingsPage TextBlock.SectionTitle">
+        <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="16,22,16,8" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="app|SettingsPage TextBlock.SectionNote">
+        <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="16,22,16,10" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="app|SettingsPage TextBlock.RowTitle">
+        <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="app|SettingsPage TextBlock.RowDetail">
+        <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="TextBlock.Prompt">
+        <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="10,0,8,0" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+
+    <Style Selector="TextBlock.PopUpHeader">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="app|SettingsPage Border.Badge">
+        <Setter Property="Background" Value="{DynamicResource Palette.GoodTint}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="app|SettingsPage Border.IconTile">
+        <Setter Property="Background" Value="{DynamicResource Palette.Fill}" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style Selector="ComboBox.PopUp">
+        <Setter Property="Theme" Value="{StaticResource PopUp}" />
+    </Style>
+    <Style Selector="TextBox.SettingsField">
+        <Setter Property="Theme" Value="{StaticResource SettingsField}" />
+    </Style>
+    <Style Selector="TextBox.SettingsKeyField">
+        <Setter Property="Theme" Value="{StaticResource SettingsKeyField}" />
+    </Style>
+    <Style Selector="TextBox.SelectableText">
+        <Setter Property="Theme" Value="{StaticResource SelectableText}" />
+    </Style>
+    <Style Selector="Button.SmallStrongButton">
+        <Setter Property="Theme" Value="{StaticResource SmallStrongButton}" />
+    </Style>
+    <Style Selector="Button.SmallAccentButton">
+        <Setter Property="Theme" Value="{StaticResource SmallAccentButton}" />
+    </Style>
+    <Style Selector="Button.DangerLink">
+        <Setter Property="Theme" Value="{StaticResource DangerLink}" />
+    </Style>
+
+</Styles>

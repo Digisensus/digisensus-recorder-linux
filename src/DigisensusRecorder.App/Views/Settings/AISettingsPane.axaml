@@ -1,0 +1,254 @@
+<UserControl x:Class="DigisensusRecorder.App.AISettingsPane"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             xmlns:core="using:DigisensusRecorder.Core"
+             x:DataType="app:AISettingsViewModel">
+    <UserControl.Styles>
+        <Style Selector="TextBlock.FriendStatus">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+        </Style>
+        <Style Selector="TextBlock.FriendStatus.Approved">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Good}" />
+        </Style>
+        <Style Selector="TextBlock.FriendStatus.Refused">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.RecordInk}" />
+        </Style>
+    </UserControl.Styles>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel MaxWidth="760" Margin="24,20,24,24">
+
+            <Border Classes="Card">
+                <app:SettingsRow Title="{app:T 'Transcribe and summarize with'}">
+                    <Border Classes="SegmentBar">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Classes="Segment" Content="{Binding DigisensusLabel}"
+                                         IsChecked="{Binding Service, Converter={StaticResource IsValue}, ConverterParameter={x:Static core:AIService.Digisensus}}" />
+                            <RadioButton Classes="Segment" Content="{Binding OwnLabel}"
+                                         IsChecked="{Binding Service, Converter={StaticResource IsValue}, ConverterParameter={x:Static core:AIService.Own}}" />
+                            <RadioButton Classes="Segment" Content="{Binding OffLabel}"
+                                         IsChecked="{Binding Service, Converter={StaticResource IsValue}, ConverterParameter={x:Static core:AIService.Off}}" />
+                        </StackPanel>
+                    </Border>
+                </app:SettingsRow>
+            </Border>
+
+            <StackPanel IsVisible="{Binding IsDigisensus}">
+                <TextBlock Classes="SectionTitle" Text="{app:T 'Digisensus account'}" />
+                <Border Classes="Card" DataContext="{Binding Account}">
+                    <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+
+                        <app:SettingsRow Title="{Binding $parent[app:AISettingsPane].((app:AISettingsViewModel)DataContext).TrialTitle}"
+                                         Detail="{Binding $parent[app:AISettingsPane].((app:AISettingsViewModel)DataContext).TrialDetail}"
+                                         IsVisible="{Binding $parent[app:AISettingsPane].((app:AISettingsViewModel)DataContext).ShowsTrial}">
+                            <Button Classes="SoftButton" Content="{app:T 'Try 3 Calls Free'}"
+                                    Command="{Binding $parent[app:AISettingsPane].((app:AISettingsViewModel)DataContext).TryCallsFree}"
+                                    IsVisible="{Binding $parent[app:AISettingsPane].((app:AISettingsViewModel)DataContext).OffersTrial}" />
+                        </app:SettingsRow>
+
+                        <StackPanel Margin="16,12" IsVisible="{Binding IsSigningIn}">
+                            <TextBlock Classes="Secondary"
+                                       Text="{app:T 'Free daily credit for transcripts and summaries. Sign in with your email, no password.'}" />
+                            <Grid Margin="0,12,0,0" ColumnDefinitions="110,*" RowDefinitions="Auto,8,Auto">
+                                <TextBlock Classes="RowTitle" Text="{app:T 'Email'}" VerticalAlignment="Center" />
+                                <Panel Grid.Column="1">
+                                    <TextBox x:Name="Email" Classes="SettingsField" KeyDown="SendOnEnter" Text="{Binding Form.Email}"
+                                             AutomationProperties.Name="{app:T 'Email'}" />
+                                    <TextBlock Classes="Prompt" Text="{app:T 'you@example.com'}"
+                                               IsVisible="{Binding #Email.Text, Converter={StaticResource Hidden}}" />
+                                </Panel>
+                                <TextBlock Grid.Row="2" Classes="RowTitle" Text="{app:T 'Invite code'}" VerticalAlignment="Center" />
+                                <Panel Grid.Row="2" Grid.Column="1">
+                                    <TextBox x:Name="Invite" Classes="SettingsField" Text="{Binding Form.InviteCode}"
+                                             AutomationProperties.Name="{app:T 'Invite code'}" />
+                                    <TextBlock Classes="Prompt" Text="{app:T 'Optional, from a friend'}"
+                                               IsVisible="{Binding #Invite.Text, Converter={StaticResource Hidden}}" />
+                                </Panel>
+                            </Grid>
+                            <CheckBox Margin="0,12,0,0" IsChecked="{Binding Form.AcceptedTerms}">
+                                <TextBlock Text="{Binding TermsAcceptance}" TextWrapping="Wrap" Foreground="{DynamicResource Palette.Ink}" />
+                            </CheckBox>
+                            <DockPanel Margin="0,12,0,0">
+                                <Button DockPanel.Dock="Right" Classes="SmallStrongButton" Content="{app:T 'Send Sign-in Link'}"
+                                        Command="{Binding Send}" IsEnabled="{Binding CanSend}" />
+                                <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="48" MinWidth="48" Height="4" Margin="0,0,12,0"
+                                             Foreground="{DynamicResource Palette.Accent}" VerticalAlignment="Center" IsVisible="{Binding IsSending}" />
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Classes="LinkButton" Content="{app:T 'Terms'}" Command="{Binding OpenTerms}" Margin="0,0,14,0" />
+                                    <Button Classes="LinkButton" Content="{app:T 'Referral Terms'}" Command="{Binding OpenReferralTerms}"
+                                            Margin="0,0,14,0" IsVisible="{Binding HasInviteCode}" />
+                                    <Button Classes="LinkButton" Content="{app:T 'Privacy'}" Command="{Binding OpenPrivacy}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+
+                        <StackPanel Margin="16,12" IsVisible="{Binding IsWaiting}">
+                            <DockPanel>
+                                <ProgressBar DockPanel.Dock="Left" IsIndeterminate="True" Width="28" MinWidth="28" Height="4" Margin="0,8,10,0"
+                                             Foreground="{DynamicResource Palette.Accent}" VerticalAlignment="Top" />
+                                <StackPanel>
+                                    <TextBlock Classes="RowTitle" Text="{Binding WaitingTitle}" />
+                                    <TextBlock Classes="RowDetail" Text="{Binding WaitingDetail}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                                <Button Classes="SoftButton" Content="{app:T 'Resend'}" Command="{Binding Resend}" Margin="0,0,8,0" />
+                                <Button Classes="SoftButton" Content="{app:T 'Cancel'}" Command="{Binding Cancel}" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <DockPanel Margin="16,12" IsVisible="{Binding IsSignedIn}">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Classes="SoftButton" Content="{app:T 'Refresh'}" Command="{Binding Refresh}" Margin="0,0,8,0" />
+                                <Button Classes="SoftButton" Content="{app:T 'Sign Out'}" Command="{Binding SignOut}" />
+                            </StackPanel>
+                            <Panel DockPanel.Dock="Left" Width="36" Height="36" Margin="0,0,12,0">
+                                <Ellipse Fill="{DynamicResource Palette.AccentTint}" />
+                                <TextBlock Text="{Binding Initial}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Palette.You}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Panel>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Address}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{app:T 'Signed in'}" FontSize="12" Foreground="{DynamicResource Palette.Good}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <StackPanel Margin="16,12">
+                            <StackPanel.IsVisible>
+                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                    <Binding Path="IsSignedIn" />
+                                    <Binding Path="HasBalance" />
+                                </MultiBinding>
+                            </StackPanel.IsVisible>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <app:CreditAmount Amount="{Binding Free}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" />
+                                    <TextBlock Text="/" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" Margin="4,0" />
+                                    <app:CreditAmount Amount="{Binding DailyFree}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" />
+                                    <TextBlock Text="{Binding Renews}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" Margin="4,0,0,0" />
+                                </StackPanel>
+                                <TextBlock Text="{app:T 'Free credit today'}" FontSize="12" FontWeight="SemiBold" />
+                            </DockPanel>
+                            <app:CreditBar Height="6" Margin="0,6,0,0" Fraction="{Binding FreeFraction}" Track="{DynamicResource Palette.Track}"
+                                           Fill="{DynamicResource Palette.Accent}" />
+                            <ItemsControl ItemsSource="{Binding ReferralLots}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="app:ReferralLotRow">
+                                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                                            <TextBlock Text="{app:T 'Referral credit'}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" Margin="0,0,4,0" />
+                                            <app:CreditAmount Amount="{Binding Remaining}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" />
+                                            <TextBlock Text="{Binding Expires}" FontSize="11" Foreground="{DynamicResource Palette.Secondary}" Margin="4,0,0,0" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{app:T 'Today\'s credit is used up. Transcripts and summaries resume when it renews.'}" FontSize="12"
+                                       Foreground="{DynamicResource Palette.Them}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                       IsVisible="{Binding CreditIsUsedUp}" />
+                        </StackPanel>
+
+                        <TextBlock Classes="Secondary" Margin="16,12" Text="{Binding Message}"
+                                   IsVisible="{Binding Message, Converter={StaticResource Shown}}" />
+                    </app:DividedStack>
+                </Border>
+            </StackPanel>
+
+            <StackPanel IsVisible="{Binding ShowsInvite}">
+                <TextBlock Classes="SectionTitle" Text="{app:T 'Invite friends'}" />
+                <Border Classes="Card" DataContext="{Binding Account}">
+                    <Panel>
+                        <app:DividedStack DividerBrush="{DynamicResource Palette.Border}" IsVisible="{Binding HasInviteLink}">
+                            <DockPanel Margin="16,10">
+                                <Button DockPanel.Dock="Right" Classes="SoftButton" Content="{app:T 'Copy Link'}" Command="{Binding CopyLink}"
+                                        VerticalAlignment="Center" Margin="8,0,0,0" />
+                                <Panel DockPanel.Dock="Right" IsVisible="{x:Static app:ShareSheet.IsOffered}">
+                                    <Button Classes="SoftButton" Content="{app:T 'Share'}" Click="ShareInviteLink" VerticalAlignment="Center"
+                                            Margin="12,0,0,0" IsVisible="{Binding HasLinkToShare}" />
+                                </Panel>
+                                <StackPanel>
+                                    <TextBox Classes="SelectableText" Text="{Binding InviteCode, Mode=OneWay}" FontFamily="{StaticResource Monospaced}"
+                                             FontSize="17" FontWeight="SemiBold" />
+                                    <TextBox Classes="SelectableText" Text="{Binding InviteLink, Mode=OneWay}" FontSize="12"
+                                             Foreground="{DynamicResource Palette.Secondary}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </DockPanel>
+                            <TextBlock Classes="Secondary" Margin="16,10" Text="{app:T 'No friends invited yet.'}" IsVisible="{Binding HasNoFriends}" />
+                            <ItemsControl ItemsSource="{Binding Friends}" Focusable="False" IsVisible="{Binding !HasNoFriends}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="app:ReferralFriendRow">
+                                        <DockPanel Margin="16,8">
+                                            <TextBlock DockPanel.Dock="Right" Classes="FriendStatus" Classes.Approved="{Binding IsApproved}"
+                                                       Classes.Refused="{Binding IsRefused}" Text="{Binding Status}" />
+                                            <TextBlock Text="{Binding Masked}" FontSize="14" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Orientation="Horizontal" Margin="16,10">
+                                <TextBlock Classes="RowTitle" Text="{app:T 'Reward for each of you:'}" Margin="0,0,4,0" />
+                                <app:CreditAmount Amount="{Binding Reward}" FontSize="11" Foreground="{DynamicResource Palette.Ink}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Classes="RowDetail" Margin="16,10">
+                                <Run Text="{Binding InviteRules}" /> <InlineUIContainer><app:InlineLink Content="{app:T 'Terms'}" Command="{Binding OpenInviteTerms}" /></InlineUIContainer>
+                            </TextBlock>
+                        </app:DividedStack>
+
+                        <app:DividedStack DividerBrush="{DynamicResource Palette.Border}" IsVisible="{Binding !HasInviteLink}">
+                            <TextBlock Classes="RowTitle" Margin="16,10" Text="{app:T 'Invite a friend to Digisensus Recorder.'}" />
+                            <StackPanel Orientation="Horizontal" Margin="16,10">
+                                <TextBlock Classes="RowTitle" Text="{app:T 'Reward for each of you:'}" Margin="0,0,4,0" />
+                                <app:CreditAmount Amount="{Binding Reward}" FontSize="14" Foreground="{DynamicResource Palette.Ink}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock Classes="RowTitle" Margin="16,10"
+                                       Text="{app:T 'Credited after your friend\'s first transcription of a minute or more.'}" />
+                            <TextBlock Classes="RowDetail" Margin="16,10"
+                                       Text="{app:T 'Referral credit is valid for 30 days and can\'t be refunded or paid out. To prevent abuse, invites are checked for fraud using IP addresses and a one-way device ID, and some are reviewed by hand before credit is added.'}" />
+                            <CheckBox Margin="16,8" IsChecked="{Binding Form.AcceptedReferralTerms}" Content="{app:T 'I accept the Referral Program Terms'}" />
+                            <DockPanel Margin="16,10">
+                                <Button DockPanel.Dock="Right" Classes="SoftButton" Content="{app:T 'Get My Invite Link'}"
+                                        Command="{Binding AgreeToReferralTerms}" IsEnabled="{Binding CanGetInviteLink}" />
+                                <Button Classes="LinkButton" Content="{app:T 'Read the Referral Program Terms'}" Command="{Binding OpenInviteTerms}"
+                                        HorizontalAlignment="Left" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </app:DividedStack>
+                    </Panel>
+                </Border>
+            </StackPanel>
+
+            <StackPanel IsVisible="{Binding IsOwn}">
+                <app:OwnServiceSection DataContext="{Binding Transcription}" />
+                <app:OwnServiceSection DataContext="{Binding Summary}" />
+            </StackPanel>
+
+            <Border Classes="Card" Margin="0,22,0,0" IsVisible="{Binding IsOff}">
+                <TextBlock Classes="Secondary" Margin="16,12"
+                           Text="{app:T 'Recordings stay audio only and nothing leaves this PC. Pick a service above whenever you want transcripts, summaries and tags.'}" />
+            </Border>
+
+            <Border Classes="Card" Margin="0,22,0,0" IsVisible="{Binding IsOn}">
+                <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                    <app:SettingsRow Title="{app:T 'Do it automatically'}"
+                                     Detail="{app:T 'Transcribe, summarize and tag every new call when it ends.'}">
+                        <CheckBox Classes="Switch" IsChecked="{Binding AutoProcess}" AutomationProperties.Name="{app:T 'Do it automatically'}" />
+                    </app:SettingsRow>
+                    <app:SettingsRow Title="{app:T 'Spoken language'}">
+                        <ComboBox Classes="PopUp" SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}"
+                                  MinWidth="200" ItemsSource="{Binding SpokenLanguages}"
+                                  SelectedValue="{Binding SpokenLanguage}" AutomationProperties.Name="{app:T 'Spoken language'}" />
+                    </app:SettingsRow>
+                    <app:SettingsRow Title="{app:T 'Write summaries in'}">
+                        <ComboBox Classes="PopUp" SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}"
+                                  MinWidth="200" ItemsSource="{Binding SummaryLanguages}"
+                                  SelectedValue="{Binding SummaryLanguage}" AutomationProperties.Name="{app:T 'Write summaries in'}" />
+                    </app:SettingsRow>
+                </app:DividedStack>
+            </Border>
+
+            <Border Classes="Card" Margin="0,22,0,0" IsVisible="{Binding ShowsInvite}">
+                <Button Classes="DangerLink" Content="{app:T 'Delete Account…'}" Click="ConfirmDeletion" HorizontalAlignment="Left"
+                        Margin="16,12" />
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

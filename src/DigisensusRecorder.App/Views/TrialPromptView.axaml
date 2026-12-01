@@ -1,0 +1,180 @@
+<UserControl x:Class="DigisensusRecorder.App.TrialPromptView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             xmlns:core="using:DigisensusRecorder.Core"
+             x:DataType="app:TrialPromptViewModel"
+             Focusable="False" Foreground="{DynamicResource Palette.Ink}" FontSize="13"
+             AutomationProperties.Name="{Binding Title}">
+    <UserControl.Styles>
+        <Style Selector="Border.BenefitTile">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource Palette.AccentTint}" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="0,0,12,0" />
+        </Style>
+        <Style Selector="TextBlock.BenefitIcon">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Accent}" />
+        </Style>
+        <Style Selector="TextBlock.BenefitText">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+        </Style>
+        <Style Selector="TextBlock.PageTitle">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="Button.QuietButton">
+            <Setter Property="Theme" Value="{StaticResource PlainButton}" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Secondary}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+        <Style Selector="Button.OutlineButton">
+            <Setter Property="Theme" Value="{StaticResource SoftButton}" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.PrimaryButton">
+            <Setter Property="Theme" Value="{StaticResource AccentButton}" />
+            <Setter Property="Height" Value="44" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Width="580" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Border Background="{DynamicResource Palette.Canvas}" BorderBrush="{DynamicResource Palette.Border}" BorderThickness="1"
+                CornerRadius="16" BoxShadow="0 10 40 0 #59000000">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" Margin="0,6">
+                <Grid Margin="36,22,36,16">
+
+                    <StackPanel IsVisible="{Binding ShowsPitch}">
+                        <Grid Height="34" HorizontalAlignment="Center">
+                            <Path Classes="Sparkle" Width="32" Height="32" IsVisible="{Binding !HasEnded}" />
+                            <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Verified}" FontSize="32"
+                                       Foreground="{DynamicResource Palette.Accent}" IsVisible="{Binding HasEnded}" />
+                        </Grid>
+                        <TextBlock Text="{Binding Title}" FontSize="22" FontWeight="Bold" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0" />
+                        <TextBlock Text="{Binding Lead}" FontSize="14" Foreground="{DynamicResource Palette.Secondary}" TextAlignment="Center"
+                                   TextWrapping="Wrap" Margin="0,10,0,0" />
+
+                        <Border Classes="Card" CornerRadius="14" Padding="18" Margin="0,18,0,0">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,14" IsVisible="{Binding !HasEnded}">
+                                    <Border DockPanel.Dock="Left" Classes="BenefitTile">
+                                        <TextBlock Classes="Icon BenefitIcon" Text="{x:Static app:Glyph.Chat}" />
+                                    </Border>
+                                    <TextBlock Classes="BenefitText" VerticalAlignment="Center"
+                                               Text="{app:T 'Transcript with speakers, a summary, decisions and action items'}" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,14">
+                                    <Border DockPanel.Dock="Left" Classes="BenefitTile">
+                                        <TextBlock Classes="Icon BenefitIcon" Text="{x:Static app:Glyph.Globe}" />
+                                    </Border>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Classes="BenefitText" Text="{app:T '100 languages, detected automatically'}" />
+                                        <Button Classes="LinkButton" Click="ShowLanguages" HorizontalAlignment="Left" Margin="0,4,0,0"
+                                                AutomationProperties.Name="{app:T 'See all languages'}">
+                                            <TextBlock Text="{app:T 'See all languages'}" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource Palette.You}" />
+                                        </Button>
+                                    </StackPanel>
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,14" IsVisible="{Binding !HasEnded}">
+                                    <Border DockPanel.Dock="Left" Classes="BenefitTile">
+                                        <TextBlock Classes="Icon BenefitIcon" Text="{x:Static app:Glyph.Free}" />
+                                    </Border>
+                                    <TextBlock Classes="BenefitText" VerticalAlignment="Center"
+                                               Text="{app:T 'Free afterwards too: sign in with your email for up to 3 hours of transcripts a day'}" />
+                                </DockPanel>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left" Classes="BenefitTile">
+                                        <TextBlock Classes="Icon BenefitIcon" Text="{x:Static app:Glyph.Lock}" />
+                                    </Border>
+                                    <TextBlock Classes="BenefitText" VerticalAlignment="Center" Text="{Binding Privacy}" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock FontSize="12" Foreground="{DynamicResource Palette.Secondary}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,18,0,0"
+                                   Text="{app:T 'This switches transcripts and summaries to Digisensus. Your own service stays set up in Settings › Transcription &amp; AI.'}"
+                                   IsVisible="{Binding SwitchesService}" />
+
+                        <DockPanel Margin="0,18,0,0" IsVisible="{Binding HasNotice}">
+                            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Warning}" FontSize="13"
+                                       Foreground="{DynamicResource Palette.RecordInk}" VerticalAlignment="Top" Margin="0,1,8,0" />
+                            <TextBlock Text="{Binding Notice}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Assertive" />
+                        </DockPanel>
+
+                        <StackPanel Margin="0,18,0,0" IsEnabled="{Binding IsIdle}">
+                            <StackPanel IsVisible="{Binding OffersTheCalls}">
+                                <Button x:Name="StartButton" Classes="PrimaryButton" Click="Start" IsDefault="{Binding StartIsDefault}"
+                                        AutomationProperties.Name="{Binding StartLabel}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ProgressBar IsIndeterminate="True" Width="24" MinWidth="0" Height="4" MinHeight="0" Foreground="White"
+                                                     Margin="0,0,10,0" VerticalAlignment="Center" IsVisible="{Binding IsStarting}" />
+                                        <TextBlock Text="{Binding StartLabel}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Grid Margin="0,10,0,0" ColumnDefinitions="*,Auto">
+                                    <Button Classes="OutlineButton" Content="{app:T 'Sign In with Email'}" Click="ShowSignIn" />
+                                    <Button Grid.Column="1" Classes="QuietButton" Content="{app:T 'Not Now'}" Click="Leave"
+                                            VerticalAlignment="Center" Margin="6,0,-10,0" />
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel IsVisible="{Binding AsksToSignIn}">
+                                <Button x:Name="SignInButton" Classes="PrimaryButton" Content="{app:T 'Sign In with Email'}" Click="ShowSignIn"
+                                        IsDefault="{Binding SignInIsDefault}" />
+                                <Button Classes="QuietButton" Content="{app:T 'Not Now'}" Click="Leave" HorizontalAlignment="Center"
+                                        Height="28" Margin="0,10,0,0" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock x:Name="Terms" FontSize="11" Foreground="{DynamicResource Palette.Tertiary}" TextAlignment="Center" TextWrapping="Wrap"
+                                   Margin="0,18,0,0" IsVisible="{Binding OffersTheCalls}" />
+                    </StackPanel>
+
+                    <StackPanel IsVisible="{Binding ShowsLanguages}">
+                        <TextBlock Classes="PageTitle" Text="{app:T '100 languages, detected automatically'}" />
+                        <Border Classes="Card" CornerRadius="14" Height="340" Margin="0,16,0,0">
+                            <ScrollViewer x:Name="LanguageList" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="2,8"
+                                          AutomationProperties.Name="{app:T '100 languages, detected automatically'}">
+                                <ItemsControl ItemsSource="{Binding AllLanguages}" Margin="14,8,6,0" Focusable="False">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <UniformGrid Columns="3" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="core:Languages+Choice">
+                                            <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis"
+                                                       Margin="0,0,12,8" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                        <Button x:Name="LanguagesBack" Classes="SoftButton" Content="{app:T 'Back'}" Click="Back" HorizontalAlignment="Left"
+                                Margin="0,16,0,0" />
+                    </StackPanel>
+
+                    <StackPanel IsVisible="{Binding ShowsSignIn}">
+                        <TextBlock Classes="PageTitle" Text="{app:T 'Sign In with Email'}" />
+                        <Border Classes="Card" CornerRadius="14" Padding="18" Margin="0,18,0,0">
+                            <app:EmailSignIn x:Name="SignIn" DataContext="{Binding Account}" IsStacked="True" />
+                        </Border>
+                        <Button x:Name="SignInBack" Classes="SoftButton" Content="{app:T 'Back'}" Click="Back" HorizontalAlignment="Left"
+                                Margin="0,18,0,0" />
+                    </StackPanel>
+
+                </Grid>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

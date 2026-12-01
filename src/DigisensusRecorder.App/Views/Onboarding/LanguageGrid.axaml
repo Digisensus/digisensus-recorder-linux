@@ -1,0 +1,54 @@
+<UserControl x:Class="DigisensusRecorder.App.LanguageGrid"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="x:Object"
+             Focusable="False">
+    <UserControl.Resources>
+        <ControlTheme x:Key="LanguageButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="Surface" Background="{DynamicResource Palette.Card}" BorderBrush="{DynamicResource Palette.Border}"
+                            BorderThickness="1" CornerRadius="9">
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6,0" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^.Current">
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+            <Style Selector="^.Current /template/ Border#Surface">
+                <Setter Property="Background" Value="{DynamicResource Palette.AccentTint}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+                <Setter Property="BorderThickness" Value="1.5" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#Surface">
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#Surface">
+                <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+    <ItemsControl ItemsSource="{Binding}" Focusable="False" HorizontalAlignment="Center">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid Columns="5" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="app:LanguageChoice">
+                <Button Theme="{StaticResource LanguageButton}" Classes.Current="{Binding IsCurrent}" Click="Choose" Width="122" Height="38"
+                        Margin="5" AutomationProperties.Name="{Binding Name}">
+                    <Viewbox StretchDirection="DownOnly">
+                        <TextBlock Text="{Binding Name}" />
+                    </Viewbox>
+                </Button>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

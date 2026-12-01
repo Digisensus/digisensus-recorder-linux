@@ -1,0 +1,172 @@
+<UserControl x:Class="DigisensusRecorder.App.CallListView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:LibraryViewModel"
+             Background="{DynamicResource Palette.Canvas}">
+    <UserControl.Resources>
+        <ControlTheme x:Key="RowButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.Row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.Row.Selected">
+            <Setter Property="Background" Value="{DynamicResource Palette.Card}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Palette.Accent}" />
+        </Style>
+        <Style Selector="Border.ChannelIcon.Phone">
+            <Setter Property="Background" Value="{DynamicResource Palette.GoodTint}" />
+        </Style>
+        <Style Selector="TextBlock.ChannelGlyph">
+            <Setter Property="Text" Value="{x:Static app:Glyph.Video}" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.You}" />
+        </Style>
+        <Style Selector="TextBlock.ChannelGlyph.Phone">
+            <Setter Property="Text" Value="{x:Static app:Glyph.Phone}" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Good}" />
+        </Style>
+        <Style Selector="TextBlock.Line">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="Opacity" Value="0.8" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style Selector="TextBlock.Slanted">
+            <Setter Property="FontStyle" Value="Italic" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="Margin" Value="-4,6,-4,0" />
+        </Style>
+        <Style Selector="TextBlock.Line.Quiet">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="TextBlock.Line.Error">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.RecordInk}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <DataTemplate DataType="app:DayHeaderRow">
+            <TextBlock Text="{Binding Title}" Classes="Caption" Margin="6,8,6,2" />
+        </DataTemplate>
+
+        <DataTemplate DataType="app:CallRowModel">
+            <Button Theme="{StaticResource RowButton}" Click="ChooseCall" ContextRequested="OpenRowMenu" Margin="0,0,0,6">
+                <Border Classes="Row" Classes.Selected="{Binding IsSelected}" BorderThickness="1.5" CornerRadius="12" Padding="11">
+                    <StackPanel>
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left" Classes="ChannelIcon" Classes.Phone="{Binding IsPhone}" Margin="0,0,8,0">
+                                <TextBlock Classes="Icon ChannelGlyph" Classes.Phone="{Binding IsPhone}" FontSize="12" />
+                            </Border>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding When}" FontSize="12" Foreground="{DynamicResource Palette.Tertiary}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0" />
+                            <TextBlock app:TextDirection.Follows="{Binding Title}" Text="{Binding Title}" FontSize="14" FontWeight="Bold"
+                                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <TextBlock Classes="Line" app:TextDirection.Follows="{Binding Line}" Text="{Binding Line}" FontSize="13" LineHeight="18" MaxLines="2"
+                                   Classes.Quiet="{Binding LineKind, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Quiet}"
+                                   Classes.Error="{Binding LineKind, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Error}"
+                                   Classes.Slanted="{Binding LineKind, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter=Normal}"
+                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis" IsVisible="{Binding !HasSnippet}" />
+                        <TextBlock Classes="Line" app:TextDirection.Follows="{Binding Snippet}" app:Highlighting.Snippet="{Binding Snippet}" FontSize="13"
+                                   LineHeight="18" MaxLines="2" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasSnippet}" />
+                        <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagChip}" Margin="0,6,0,-4" Focusable="False"
+                                      IsVisible="{Binding HasTags}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Button>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="14,10,14,0">
+            <Border Classes="Card" CornerRadius="8" Height="34" Padding="10,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Search}" FontSize="12"
+                               Foreground="{DynamicResource Palette.Tertiary}" Margin="0,0,8,0" />
+                    <Button DockPanel.Dock="Right" Classes="IconButton" Width="22" Height="22" FontSize="10" Content="{x:Static app:Glyph.Close}"
+                            Click="ClearSearch" ToolTip.Tip="{app:T 'Clear search'}" IsVisible="{Binding IsSearching}" />
+                    <Grid>
+                        <TextBlock Text="{app:T 'Search calls and transcripts'}" Foreground="{DynamicResource Palette.Tertiary}" VerticalAlignment="Center"
+                                   IsHitTestVisible="False" TextTrimming="CharacterEllipsis"
+                                   IsVisible="{Binding SearchText, Converter={StaticResource Hidden}}" />
+                        <TextBox x:Name="Search" Classes="PlainTextBox" Text="{Binding SearchText}"
+                                 AutomationProperties.Name="{app:T 'Search all calls and transcripts'}" />
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border Classes="SegmentBar" Margin="0,10,0,0" IsVisible="{Binding IsNotSearching}">
+                <UniformGrid Columns="2">
+                    <RadioButton Classes="Segment" IsChecked="{Binding ShowsDay}" GroupName="ListMode">
+                        <TextBlock Text="{app:T 'Selected day'}" TextTrimming="CharacterEllipsis" />
+                    </RadioButton>
+                    <RadioButton Classes="Segment" IsChecked="{Binding ShowsAll}" GroupName="ListMode">
+                        <TextBlock Text="{app:T 'All calls'}" TextTrimming="CharacterEllipsis" />
+                    </RadioButton>
+                </UniformGrid>
+            </Border>
+            <StackPanel Margin="4,10,4,8">
+                <TextBlock Text="{Binding ListTitle}" FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding ListSubtitle}" FontSize="12" Foreground="{DynamicResource Palette.Tertiary}" Margin="0,2,0,0" />
+            </StackPanel>
+        </StackPanel>
+
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="True"
+                      FocusAdorner="{x:Null}">
+            <StackPanel Margin="10,0,10,12">
+                <Button Theme="{StaticResource RowButton}" Click="ShowLive" Margin="0,0,0,6" IsVisible="{Binding ShowsLiveCard}">
+                    <Border Background="{DynamicResource Palette.Card}" BorderBrush="{DynamicResource Palette.Record}" BorderThickness="1.5"
+                            CornerRadius="12" Padding="11">
+                        <StackPanel>
+                            <DockPanel>
+                                <Border DockPanel.Dock="Left" Width="24" Height="24" CornerRadius="6" Background="{DynamicResource Palette.RecordTint}"
+                                        Margin="0,0,8,0">
+                                    <Ellipse Width="9" Height="9" Fill="{DynamicResource Palette.Record}" />
+                                </Border>
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding LiveStatus}" FontSize="12" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource Palette.RecordInk}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                <TextBlock Text="{Binding LiveTitle}" FontSize="14" FontWeight="Bold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock Classes="Slanted" Text="{app:T 'Summary and tags are added when the call ends.'}" FontSize="13" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource Palette.Tertiary}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <ItemsControl x:Name="RowList" ItemsSource="{Binding Rows}" Focusable="False" />
+
+                <StackPanel Margin="0,40,0,0" HorizontalAlignment="Center" IsVisible="{Binding ListIsEmpty}">
+                    <Border Width="48" Height="48" CornerRadius="14" Background="{DynamicResource Palette.Fill}" HorizontalAlignment="Center">
+                        <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Calendar}" FontSize="20" Foreground="{DynamicResource Palette.Tertiary}" />
+                    </Border>
+                    <TextBlock Text="{Binding EmptyTitle}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,10,0,0" TextWrapping="Wrap"
+                               TextAlignment="Center" />
+                    <TextBlock Text="{Binding EmptyDetail}" FontSize="12" Classes="Secondary" TextAlignment="Center" MaxWidth="230"
+                               Margin="0,10,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

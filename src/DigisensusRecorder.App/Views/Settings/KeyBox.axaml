@@ -1,0 +1,11 @@
+<UserControl x:Class="DigisensusRecorder.App.KeyBox"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:Name="Root" Focusable="False">
+    <Panel>
+        <TextBox x:Name="Box" Classes="SettingsKeyField" Text="{Binding #Root.Password, Mode=TwoWay}"
+                 AutomationProperties.Name="{app:T 'API key'}" />
+        <TextBlock Classes="Prompt" Text="{Binding #Root.Prompt}" IsVisible="{Binding #Box.Text, Converter={StaticResource Hidden}}" />
+    </Panel>
+</UserControl>

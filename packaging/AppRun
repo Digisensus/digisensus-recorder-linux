@@ -1,0 +1,7 @@
+#!/bin/sh
+here="$(dirname "$(readlink -f "$0")")"
+if [ "${1:-}" = recorder ]; then
+    shift
+    exec "$here/usr/bin/recorder" "$@"
+fi
+exec "$here/usr/bin/digisensus-recorder" "$@"

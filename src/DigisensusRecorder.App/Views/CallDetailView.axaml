@@ -1,0 +1,435 @@
+<UserControl x:Class="DigisensusRecorder.App.CallDetailView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:CallDetailViewModel">
+    <UserControl.Resources>
+        <ControlTheme x:Key="TimeLink" TargetType="Button" BasedOn="{StaticResource LinkButton}">
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Margin" Value="10,2,0,0" />
+        </ControlTheme>
+
+        <ControlTheme x:Key="PopupCard" TargetType="FlyoutPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="FontFamily" Value="{x:Static FontFamily.Default}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Classes="Card" Padding="14" Margin="8" BoxShadow="0 2 16 0 #2E000000">
+                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <DataTemplate x:Key="TimeLinkContent" x:DataType="x:String">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Play}" FontSize="8" Foreground="{DynamicResource Palette.Tertiary}" Margin="0,0,3,0" />
+                <TextBlock Text="{Binding}" FontSize="11" Foreground="{DynamicResource Palette.Tertiary}" />
+            </StackPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ErrorLine" x:DataType="x:String">
+            <DockPanel Margin="0,10,0,0">
+                <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Warning}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}"
+                           Margin="0,0,6,0" VerticalAlignment="Top" />
+                <TextBlock Text="{Binding}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}" TextWrapping="Wrap" />
+            </DockPanel>
+        </DataTemplate>
+
+        <DataTemplate x:Key="ProgressOrOffer" x:DataType="app:CallDetailViewModel">
+            <StackPanel>
+                <Border Classes="Card" CornerRadius="14" Padding="20" IsVisible="{Binding ShowsProgress}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding ProgressTitle}" FontSize="14" FontWeight="SemiBold" />
+                        <Border Classes="ProgressTrack" Margin="0,10">
+                            <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4" Foreground="{DynamicResource Palette.Accent}"
+                                         Background="Transparent" BorderThickness="0" />
+                        </Border>
+                        <TextBlock Text="{Binding ProgressDetail}" Classes="Secondary" />
+                    </StackPanel>
+                </Border>
+                <Panel IsVisible="{Binding ShowsOffer}">
+                    <Rectangle RadiusX="14" RadiusY="14" Fill="{DynamicResource Palette.Card}" Stroke="{DynamicResource Palette.Border}" StrokeThickness="1"
+                               StrokeDashArray="4,3" />
+                    <StackPanel Margin="24">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left" Width="40" Height="40" CornerRadius="10" Background="{DynamicResource Palette.AccentTint}" Margin="0,0,16,0"
+                                    VerticalAlignment="Top">
+                                <Path Classes="Sparkle" Width="20" Height="20" />
+                            </Border>
+                            <app:RowOrStack Spacing="16" NarrowestLead="150">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding OfferTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding OfferDetail}" Classes="Secondary" Margin="0,3,0,0" />
+                                </StackPanel>
+                                <Button Classes="AccentButton" Content="{Binding OfferButton}" Click="RunOffer" VerticalAlignment="Center" />
+                            </app:RowOrStack>
+                        </DockPanel>
+                        <ContentControl Content="{Binding OfferError}" ContentTemplate="{StaticResource ErrorLine}" Focusable="False"
+                                        IsVisible="{Binding HasOfferError}" />
+                    </StackPanel>
+                </Panel>
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="Border.SectionCard">
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="20,18" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+        <Style Selector="TextBlock.SectionGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Accent}" />
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+        <Style Selector="TextBlock.SectionTitle">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.ProgressTrack">
+            <Setter Property="Height" Value="4" />
+            <Setter Property="CornerRadius" Value="2" />
+            <Setter Property="ClipToBounds" Value="True" />
+            <Setter Property="Background" Value="{DynamicResource Palette.Track}" />
+        </Style>
+        <Style Selector="Ellipse.Ring">
+            <Setter Property="Stroke" Value="{DynamicResource Palette.Tertiary}" />
+            <Setter Property="Fill" Value="Transparent" />
+        </Style>
+        <Style Selector="Ellipse.Ring.Done">
+            <Setter Property="Stroke" Value="{DynamicResource Palette.Good}" />
+            <Setter Property="Fill" Value="{DynamicResource Palette.Good}" />
+        </Style>
+        <Style Selector="TextBlock.ActionText.Done">
+            <Setter Property="TextDecorations" Value="Strikethrough" />
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+        </Style>
+        <Style Selector="Border.Line">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.Line.Spoken">
+            <Setter Property="Background" Value="{DynamicResource Palette.AccentTint}" />
+        </Style>
+        <Style Selector="TextBlock.Time">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Tertiary}" />
+        </Style>
+        <Style Selector="TextBlock.Time.Spoken">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Accent}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.Who">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Them}" />
+        </Style>
+        <Style Selector="TextBlock.Who.Me">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.You}" />
+        </Style>
+    </UserControl.Styles>
+
+    <DockPanel Margin="28,8,28,20">
+        <StackPanel DockPanel.Dock="Top">
+            <DockPanel Height="32">
+                <Button x:Name="More" DockPanel.Dock="Right" Classes="IconButton" Width="36" Height="32" FontSize="16" Content="{x:Static app:Glyph.More}"
+                        Click="ShowMore" ToolTip.Tip="{app:T 'More actions'}" />
+                <Button DockPanel.Dock="Right" Classes="IconButton" Width="36" Height="32" FontSize="16" Content="{x:Static app:Glyph.Folder}" Click="Reveal"
+                        ToolTip.Tip="{app:T 'Show in File Explorer'}" />
+                <TextBlock Text="{Binding ChannelLine}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Palette.Secondary}"
+                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+            <Panel Margin="0,4,0,0">
+                <TextBlock Text="{Binding TitlePrompt}" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource Palette.Tertiary}" Opacity="0.6"
+                           IsHitTestVisible="False" TextTrimming="CharacterEllipsis" IsVisible="{Binding Title, Converter={StaticResource Hidden}}" />
+                <TextBox x:Name="TitleBox" Classes="PlainTextBox" app:TextDirection.Follows="{Binding Title}" Text="{Binding Title}" FontSize="26" FontWeight="Bold"
+                         KeyDown="TitleKeyDown" LostFocus="SaveNow" AutomationProperties.Name="{app:T 'Call name'}" />
+            </Panel>
+            <WrapPanel x:Name="Meta" Margin="0,8,0,0" />
+        </StackPanel>
+
+        <Panel DockPanel.Dock="Top" Margin="0,16,0,0">
+            <Border Classes="Card" Height="52" Padding="16,0" IsVisible="{Binding IsProcessing}">
+                <DockPanel VerticalAlignment="Center">
+                    <Border DockPanel.Dock="Left" Classes="ProgressTrack" Width="36" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <ProgressBar IsIndeterminate="True" MinWidth="36" Height="4" MinHeight="4" Foreground="{DynamicResource Palette.Accent}"
+                                     Background="Transparent" BorderThickness="0" />
+                    </Border>
+                    <TextBlock Text="{app:T 'Processing the recording… playback and transcription are available in a moment.'}" Classes="Secondary" />
+                </DockPanel>
+            </Border>
+            <ContentControl x:Name="PlayerHost" Focusable="False" IsVisible="{Binding IsPlayable}" />
+        </Panel>
+
+        <Border DockPanel.Dock="Top" Classes="SegmentBar" HorizontalAlignment="Left" Margin="0,16,0,16">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Classes="Segment" Content="{app:T 'Summary'}" IsChecked="{Binding Parent.ShowsSummaryTab}" GroupName="DetailTab" />
+                <RadioButton Classes="Segment" Content="{app:T 'Transcript'}" IsChecked="{Binding Parent.ShowsTranscriptTab}" GroupName="DetailTab" />
+                <RadioButton Classes="Segment" Content="{app:T 'Notes'}" IsChecked="{Binding Parent.ShowsNotesTab}" GroupName="DetailTab" />
+            </StackPanel>
+        </Border>
+
+        <Panel>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False"
+                          IsVisible="{Binding Parent.ShowsSummaryTab}">
+                <StackPanel Margin="0,0,6,0">
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ProgressOrOffer}" Focusable="False" />
+
+                    <Border Classes="Card SectionCard" IsVisible="{Binding HasSummary}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <Path DockPanel.Dock="Left" Classes="Sparkle" Margin="0,0,8,0" />
+                                <Button DockPanel.Dock="Right" Classes="LinkButton" Click="Redo" VerticalAlignment="Center"
+                                        ToolTip.Tip="{app:T 'Summarize this call again'}" IsVisible="{Binding CanRedo}">
+                                    <TextBlock Text="{app:T 'Redo'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.You}" />
+                                </Button>
+                                <TextBlock Classes="SectionTitle" Text="{app:T 'Summary'}" />
+                            </DockPanel>
+                            <SelectableTextBlock app:TextDirection.Follows="{Binding SummaryText}" Text="{Binding SummaryText}" TextWrapping="Wrap"
+                                                 FontSize="14" LineHeight="19" Opacity="0.85" SelectionBrush="{DynamicResource Palette.Accent}"
+                                                 SelectionForegroundBrush="White" />
+                            <ItemsControl ItemsSource="{Binding Points}" Margin="0,12,0,0" Focusable="False" IsVisible="{Binding HasPoints}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <DockPanel Margin="0,0,0,6">
+                                            <TextBlock DockPanel.Dock="Left" Text="•" FontSize="14" Margin="0,0,8,0" Opacity="0.85" />
+                                            <TextBlock Text="{Binding}" FontSize="14" LineHeight="19" TextWrapping="Wrap" Opacity="0.85" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <ContentControl Content="{Binding SummaryError}" ContentTemplate="{StaticResource ErrorLine}" Focusable="False"
+                                            IsVisible="{Binding HasSummaryError}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="Card SectionCard" IsVisible="{Binding HasDecisions}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock DockPanel.Dock="Left" Classes="Icon SectionGlyph" Text="{x:Static app:Glyph.Check}" />
+                                <Button DockPanel.Dock="Right" Classes="IconButton" Width="22" Height="22" FontSize="12" Content="{x:Static app:Glyph.Copy}"
+                                        Click="CopyDecisions" ToolTip.Tip="{app:T 'Copy as a list'}" />
+                                <TextBlock Classes="SectionTitle" Text="{app:T 'Decisions'}" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding DecisionGroups}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="app:DecisionGroupModel">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Topic}" Classes="Caption" Margin="0,4,0,8" IsVisible="{Binding HasTopic}" />
+                                            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="app:DecisionRowModel">
+                                                        <DockPanel Margin="0,0,0,12">
+                                                            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Check}" FontSize="13"
+                                                                       Foreground="{DynamicResource Palette.Good}" Margin="0,3,10,0" VerticalAlignment="Top" />
+                                                            <Button DockPanel.Dock="Right" Theme="{StaticResource TimeLink}" Click="PlayFromRow" Content="{Binding Time}"
+                                                                    ContentTemplate="{StaticResource TimeLinkContent}" ToolTip.Tip="{Binding PlayHint}"
+                                                                    AutomationProperties.Name="{Binding PlayHint}" IsVisible="{Binding HasTime}" />
+                                                            <StackPanel>
+                                                                <TextBlock app:TextDirection.Follows="{Binding Text}" Text="{Binding Text}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding Comment}" Classes="Secondary" Margin="0,3,0,0" IsVisible="{Binding HasComment}" />
+                                                                <ItemsControl ItemsSource="{Binding Notes}" Margin="0,3,0,0" Focusable="False" IsVisible="{Binding HasNotes}">
+                                                                    <ItemsControl.ItemsPanel>
+                                                                        <ItemsPanelTemplate>
+                                                                            <WrapPanel />
+                                                                        </ItemsPanelTemplate>
+                                                                    </ItemsControl.ItemsPanel>
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate x:DataType="app:OwnerNoteModel">
+                                                                            <TextBlock FontSize="12" Foreground="{DynamicResource Palette.Tertiary}" Margin="0,0,10,0">
+                                                                                <Run Text="{Binding Before}" /><Run Text="{Binding Name}" FontWeight="SemiBold"
+                                                                                    Foreground="{Binding Ink, Converter={StaticResource PaletteBrush}}" /><Run Text="{Binding After}" />
+                                                                            </TextBlock>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </StackPanel>
+                                                        </DockPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="Card SectionCard" IsVisible="{Binding HasActions}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock DockPanel.Dock="Left" Classes="Icon SectionGlyph" Text="{x:Static app:Glyph.List}" />
+                                <Button DockPanel.Dock="Right" Classes="IconButton" Width="22" Height="22" FontSize="12"
+                                        Content="{x:Static app:Glyph.Share}" Click="ShowSendMenu" ToolTip.Tip="{app:T 'Share'}" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding ActionsDone}" FontSize="12" Foreground="{DynamicResource Palette.Tertiary}"
+                                           VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Classes="SectionTitle" Text="{app:T 'Action items'}" />
+                            </DockPanel>
+                            <Border Classes="SegmentBar" HorizontalAlignment="Left" Margin="0,0,0,12" IsVisible="{Binding ActionsAreSplit}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton Classes="SmallSegment" Content="{app:T 'All'}" IsChecked="{Binding ShowsAllActions}" GroupName="ActionFilter" />
+                                    <RadioButton Classes="SmallSegment" Content="{app:T 'You'}" IsChecked="{Binding ShowsYourActions}" GroupName="ActionFilter" />
+                                    <RadioButton Classes="SmallSegment" Content="{app:T 'Them'}" IsChecked="{Binding ShowsTheirActions}" GroupName="ActionFilter" />
+                                </StackPanel>
+                            </Border>
+                            <ItemsControl ItemsSource="{Binding ActionGroups}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="app:ActionGroupModel">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Topic}" Classes="Caption" Margin="0,4,0,8" IsVisible="{Binding HasTopic}" />
+                                            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="app:ActionRowModel">
+                                                        <DockPanel Margin="0,0,0,12">
+                                                            <Button DockPanel.Dock="Left" Classes="LinkButton" Click="ToggleAction" VerticalAlignment="Top"
+                                                                    Margin="0,2,10,0" ToolTip.Tip="{Binding DoneHint}" AutomationProperties.Name="{Binding DoneHint}">
+                                                                <Panel Width="16" Height="16">
+                                                                    <Ellipse Classes="Ring" Classes.Done="{Binding Done}" StrokeThickness="1.3" />
+                                                                    <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Check}" FontSize="9" Foreground="White"
+                                                                               IsVisible="{Binding Done}" />
+                                                                </Panel>
+                                                            </Button>
+                                                            <Button DockPanel.Dock="Right" Theme="{StaticResource TimeLink}" Click="PlayFromRow" Content="{Binding Time}"
+                                                                    ContentTemplate="{StaticResource TimeLinkContent}" ToolTip.Tip="{Binding PlayHint}"
+                                                                    AutomationProperties.Name="{Binding PlayHint}" IsVisible="{Binding HasTime}" />
+                                                            <StackPanel>
+                                                                <TextBlock Classes="ActionText" Classes.Done="{Binding Done}" app:TextDirection.Follows="{Binding Text}"
+                                                                           Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" />
+                                                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0" IsVisible="{Binding HasDetails}">
+                                                                    <TextBlock Text="{Binding Owner}" FontSize="12" FontWeight="SemiBold" Margin="0,0,6,0"
+                                                                               Foreground="{Binding OwnerInk, Converter={StaticResource PaletteBrush}}"
+                                                                               IsVisible="{Binding HasOwner}" />
+                                                                    <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Calendar}" FontSize="11" Margin="0,0,4,0"
+                                                                               Foreground="{DynamicResource Palette.Secondary}" IsVisible="{Binding HasDue}" />
+                                                                    <TextBlock Text="{Binding Due}" FontSize="12" Foreground="{DynamicResource Palette.Secondary}"
+                                                                               IsVisible="{Binding HasDue}" />
+                                                                </StackPanel>
+                                                            </StackPanel>
+                                                        </DockPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="Card SectionCard" IsVisible="{Binding HasAgreements}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <TextBlock DockPanel.Dock="Left" Classes="Icon SectionGlyph" Text="{x:Static app:Glyph.Calendar}" />
+                                <TextBlock Classes="SectionTitle" Text="{app:T 'Agreed in this call'}" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding Agreements}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="app:AgreementRowModel">
+                                        <DockPanel Margin="0,0,0,10">
+                                            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{Binding Glyph}" FontSize="13" Width="16"
+                                                       Foreground="{DynamicResource Palette.Secondary}" Margin="0,3,10,0" VerticalAlignment="Top" />
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="10,0,0,0">
+                                                <StackPanel Orientation="Horizontal" IsVisible="{Binding IsAdded}">
+                                                    <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Check}" FontSize="11" Foreground="{DynamicResource Palette.Good}" Margin="0,0,4,0" />
+                                                    <TextBlock Text="{app:T 'Added'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.Good}" />
+                                                </StackPanel>
+                                                <Button Classes="SoftButton" Content="{app:T 'Add…'}" FontSize="12" Padding="10,2" Click="EditAgreement"
+                                                        ToolTip.Tip="{app:T 'Add to Calendar'}" IsVisible="{Binding IsOpen}" />
+                                                <Button Classes="IconButton" Width="22" Height="22" FontSize="9" Content="{x:Static app:Glyph.Close}" Click="DismissAgreement"
+                                                        Margin="6,0,0,0" ToolTip.Tip="{app:T 'Dismiss this suggestion'}" IsVisible="{Binding IsOpen}" />
+                                            </StackPanel>
+                                            <StackPanel>
+                                                <TextBlock app:TextDirection.Follows="{Binding Title}" Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding When}" FontSize="12" Classes="Secondary" Margin="0,3,0,0" />
+                                                <Button Classes="LinkButton" Click="PlayAgreement" HorizontalAlignment="Left" Margin="0,3,0,0"
+                                                        IsEnabled="{Binding HasTime}" IsVisible="{Binding HasQuote}">
+                                                    <TextBlock Text="{Binding Quote}" FontSize="12" FontStyle="Italic" Classes="Tertiary" />
+                                                </Button>
+                                                <ContentControl Content="{Binding Error}" ContentTemplate="{StaticResource ErrorLine}" Focusable="False"
+                                                                IsVisible="{Binding HasError}" />
+                                            </StackPanel>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{app:T 'Suggested by AI from the transcript. Check the date before adding it.'}" FontSize="12"
+                                       Classes="Tertiary" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <Panel IsVisible="{Binding Parent.ShowsTranscriptTab}">
+                <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ProgressOrOffer}" Focusable="False" VerticalAlignment="Top"
+                                IsVisible="{Binding HasNoTranscript}" />
+                <DockPanel IsVisible="{Binding HasTranscript}">
+                    <Border DockPanel.Dock="Top" Classes="Card" CornerRadius="8" Height="34" Padding="10,0" Margin="0,0,0,10">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{x:Static app:Glyph.Search}" FontSize="12" Foreground="{DynamicResource Palette.Tertiary}"
+                                       Margin="0,0,8,0" />
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" IsVisible="{Binding IsSearchingTranscript}">
+                                <TextBlock Text="{Binding MatchText}" FontSize="12" Foreground="{DynamicResource Palette.Tertiary}" VerticalAlignment="Center"
+                                           Margin="8,0,4,0" />
+                                <Button Classes="IconButton" Width="22" Height="22" FontSize="10" Content="{x:Static app:Glyph.ChevronUp}" Click="PreviousMatch"
+                                        ToolTip.Tip="{app:T 'Previous match'}" />
+                                <Button Classes="IconButton" Width="22" Height="22" FontSize="10" Content="{x:Static app:Glyph.ChevronDown}" Click="NextMatch"
+                                        ToolTip.Tip="{app:T 'Next match'}" />
+                                <Button Classes="IconButton" Width="22" Height="22" FontSize="10" Content="{x:Static app:Glyph.Close}" Click="ClearQuery"
+                                        ToolTip.Tip="{app:T 'Clear search'}" />
+                            </StackPanel>
+                            <TextBox x:Name="TranscriptSearchBox" Classes="PlainTextBox" Text="{Binding Query}" PlaceholderText="{app:T 'Search transcript'}"
+                                     KeyDown="QueryKeyDown" AutomationProperties.Name="{app:T 'Search transcript'}" />
+                        </DockPanel>
+                    </Border>
+                    <Panel>
+                        <ScrollViewer x:Name="TranscriptScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <ItemsControl x:Name="Transcript" ItemsSource="{Binding Segments}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <VirtualizingStackPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="app:SegmentRowModel">
+                                        <Border Classes="Line" Classes.Spoken="{Binding IsSpoken}" CornerRadius="8" Padding="10,8" Margin="0,0,0,6"
+                                                PointerPressed="SegmentClicked" ToolTip.Tip="{app:T 'Double-click to play from here'}">
+                                            <DockPanel>
+                                                <Button DockPanel.Dock="Left" Classes="LinkButton" Click="PlayFromSegment" Width="42" Margin="0,2,14,0"
+                                                        VerticalAlignment="Top" ToolTip.Tip="{app:T 'Play from here'}"
+                                                        AutomationProperties.Name="{Binding PlayHint}">
+                                                    <TextBlock Classes="Time" Classes.Spoken="{Binding IsSpoken}" Text="{Binding Time}" FontSize="12" />
+                                                </Button>
+                                                <StackPanel>
+                                                    <Button Classes="LinkButton" Click="NameSpeaker" HorizontalAlignment="Left" IsHitTestVisible="{Binding CanRename}"
+                                                            ToolTip.Tip="{app:T 'Name this speaker'}" AutomationProperties.HelpText="{app:T 'Name this speaker'}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Classes="Who" Classes.Me="{Binding IsMe}" Text="{Binding Speaker}" FontSize="12" FontWeight="Bold" />
+                                                            <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Edit}" FontSize="10" Foreground="{DynamicResource Palette.Tertiary}"
+                                                                       Margin="4,0,0,0" IsVisible="{Binding CanRename}" />
+                                                        </StackPanel>
+                                                    </Button>
+                                                    <TextBlock app:TextDirection.Follows="{Binding Text}" app:Highlighting.Text="{Binding Text}"
+                                                               app:Highlighting.Ranges="{Binding Highlights}" FontSize="14" LineHeight="20" TextWrapping="Wrap"
+                                                               Margin="0,3,0,0" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <Button Classes="StrongButton" Height="30" Padding="14,0" FontSize="12" Content="{app:T 'Follow playback'}" Click="Follow"
+                                VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,12" IsVisible="{Binding ShowsFollowButton}" />
+                    </Panel>
+                </DockPanel>
+            </Panel>
+
+            <Border Classes="Card" CornerRadius="14" Padding="16,14" IsVisible="{Binding Parent.ShowsNotesTab}">
+                <TextBox Classes="PlainTextBox" app:TextDirection.Follows="{Binding Notes}" Text="{Binding Notes}" FontSize="14" LineHeight="19" AcceptsReturn="True"
+                         TextWrapping="Wrap" VerticalContentAlignment="Top" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         PlaceholderText="{app:T 'Add your own notes about this call…'}" LostFocus="SaveNow" />
+            </Border>
+        </Panel>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,75 @@
+<UserControl x:Class="DigisensusRecorder.App.AdvancedSettingsPane"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:AdvancedSettingsViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel MaxWidth="760" Margin="24,0,24,24">
+
+            <ContentControl x:Name="AgentAccessHost" Focusable="False" Margin="0,22,0,0"
+                            IsVisible="{Binding $self.Content, Converter={StaticResource Shown}}" />
+
+            <TextBlock Classes="SectionTitle" Text="{app:T 'Updates'}" />
+            <Border Classes="Card">
+                <Panel>
+                    <app:DividedStack DividerBrush="{DynamicResource Palette.Border}" IsVisible="{Binding UpdatesItself}">
+                        <app:SettingsRow Title="{app:T 'Install updates automatically'}"
+                                         Detail="{app:T 'Downloads in the background and installs when you\'re not on a call.'}">
+                            <CheckBox Classes="Switch" IsChecked="{Binding InstallsAutomatically}"
+                                      AutomationProperties.Name="{app:T 'Install updates automatically'}" />
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{app:T 'Include beta versions'}" Detail="{app:T 'Get new features earlier, before everyone else.'}">
+                            <CheckBox Classes="Switch" IsChecked="{Binding IncludesBetas}"
+                                      AutomationProperties.Name="{app:T 'Include beta versions'}" />
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{Binding UpdateStatus}" Detail="{Binding LastChecked}">
+                            <Panel>
+                                <Button Classes="SoftButton" Content="{Binding InstallLabel}" Command="{Binding InstallNow}"
+                                        IsEnabled="{Binding CanInstall}" ToolTip.Tip="{Binding InstallHint}" ToolTip.ShowOnDisabled="True"
+                                        IsVisible="{Binding HasPendingUpdate}" />
+                                <Button Classes="SoftButton" Content="{app:T 'Check Now'}" Command="{Binding CheckNow}"
+                                        IsEnabled="{Binding CanCheck}" IsVisible="{Binding !HasPendingUpdate}" />
+                            </Panel>
+                        </app:SettingsRow>
+                    </app:DividedStack>
+                    <app:SettingsRow Title="{Binding StoreStatus}" Detail="{Binding StoreAdvice}" IsVisible="{Binding ComesFromStore}">
+                        <Button Classes="SoftButton" Content="{app:T 'Open Microsoft Store'}" Command="{Binding OpenStore}" />
+                    </app:SettingsRow>
+                    <TextBlock Classes="Secondary" Margin="16,12" TextWrapping="Wrap"
+                               Text="{app:T 'This is a local build, which doesn\'t update itself. Release builds check for updates at launch and every 24 hours.'}"
+                               IsVisible="{Binding IsLocalBuild}" />
+                </Panel>
+            </Border>
+
+            <TextBlock Classes="SectionTitle" Text="{app:T 'Privacy'}" />
+            <Border Classes="Card">
+                <app:SettingsRow Title="{app:T 'Share usage statistics'}"
+                                 Detail="{app:T 'When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app\'s language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.'}">
+                    <CheckBox Classes="Switch" IsChecked="{Binding SharesUsageStatistics}"
+                              AutomationProperties.Name="{app:T 'Share usage statistics'}" />
+                </app:SettingsRow>
+            </Border>
+
+            <TextBlock Classes="SectionTitle" Text="{app:T 'About'}" />
+            <Border Classes="Card">
+                <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                    <DockPanel Margin="16,10" MinHeight="26">
+                        <Button DockPanel.Dock="Right" Classes="SoftButton" Content="{app:T 'Show Log'}" Command="{Binding ShowLog}"
+                                VerticalAlignment="Center" />
+                        <TextBlock Classes="RowTitle" VerticalAlignment="Center" app:TextDirection.Follows="Digisensus Recorder">
+                            <Run Text="Digisensus Recorder" /> <Run Text="{Binding Version}" Foreground="{DynamicResource Palette.Secondary}" /><Run Text="{Binding Build}" Foreground="{DynamicResource Palette.Secondary}" />
+                        </TextBlock>
+                    </DockPanel>
+                    <app:SettingsRow Title="{app:T 'Made by'}">
+                        <Button Classes="LinkButton" Content="Digisensus.com" Command="{Binding OpenDigisensus}" />
+                    </app:SettingsRow>
+                    <app:SettingsRow Title="{app:T 'Show the welcome walkthrough at next start'}" Detail="{app:T 'Once; the box clears itself.'}">
+                        <CheckBox Classes="Switch" IsChecked="{Binding IntroOnNextStart}"
+                                  AutomationProperties.Name="{app:T 'Show the welcome walkthrough at next start'}" />
+                    </app:SettingsRow>
+                </app:DividedStack>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

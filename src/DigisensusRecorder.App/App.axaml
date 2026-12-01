@@ -1,0 +1,20 @@
+<Application x:Class="DigisensusRecorder.App.RecorderApplication"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             Name="Digisensus Recorder"
+             RequestedThemeVariant="Default">
+    <Application.Resources>
+        <ResourceDictionary>
+            <app:ShownWhen x:Key="Shown" />
+            <app:ShownWhen x:Key="Hidden" Inverted="True" />
+            <app:LevelWidth x:Key="Level" Full="100" />
+            <app:Negated x:Key="Negate" />
+        </ResourceDictionary>
+    </Application.Resources>
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="/Views/Theme.axaml" />
+        <StyleInclude Source="/Views/Settings/SettingsStyles.axaml" />
+    </Application.Styles>
+</Application>

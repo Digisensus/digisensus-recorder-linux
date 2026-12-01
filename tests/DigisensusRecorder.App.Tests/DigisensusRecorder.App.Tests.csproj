@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.UnsupportedOSPlatformAttribute">
+      <_Parameter1>windows</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DigisensusRecorder.App\DigisensusRecorder.App.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="$(Shared)../tools/DigisensusRecorder.Localize/SourceString*.cs" Link="Localize/%(Filename)%(Extension)" />
+    <Compile Include="$(Shared)../tools/DigisensusRecorder.Localize/CSharpLiteral.cs" Link="Localize/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

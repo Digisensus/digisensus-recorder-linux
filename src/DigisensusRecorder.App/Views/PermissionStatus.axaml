@@ -1,0 +1,41 @@
+<UserControl x:Class="DigisensusRecorder.App.PermissionStatus"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:Permissions"
+             FontSize="12" Foreground="{DynamicResource Palette.Ink}" Focusable="False">
+    <UserControl.Resources>
+        <ControlTheme x:Key="FixButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{DynamicResource Palette.RecordTint}" CornerRadius="6" Height="24" Padding="8,0">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="{app:T 'Not allowed · Fix'}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Palette.RecordInk}" />
+                            <TextBlock Classes="DirectionalIcon" Text="{x:Static app:Glyph.ChevronRight}" FontSize="9" FontWeight="Bold"
+                                       Foreground="{DynamicResource Palette.RecordInk}" Margin="4,1,0,0" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <Border Background="{DynamicResource Palette.Card}" BorderBrush="{DynamicResource Palette.Border}" BorderThickness="1" CornerRadius="10"
+            Padding="10,6">
+        <Grid>
+            <DockPanel Height="26" IsVisible="{Binding AllAllowed}">
+                <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Fill="{DynamicResource Palette.Good}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <TextBlock DockPanel.Dock="Right" Text="{app:T 'All granted'}" FontWeight="SemiBold" Foreground="{DynamicResource Palette.Good}"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="{app:T 'Permissions'}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+            <DockPanel Height="28" IsVisible="{Binding !AllAllowed}">
+                <Ellipse DockPanel.Dock="Left" Width="8" Height="8" Fill="{DynamicResource Palette.Record}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                <Button DockPanel.Dock="Right" Theme="{StaticResource FixButton}" Click="Fix" VerticalAlignment="Center"
+                        IsVisible="{Binding HasSettingsToOpen}" AutomationProperties.Name="{Binding FixLabel}" />
+                <TextBlock Text="{Binding MicrophoneName}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </DockPanel>
+        </Grid>
+    </Border>
+</UserControl>

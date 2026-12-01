@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DigisensusRecorder.App/DigisensusRecorder.App.csproj" />
+    <Project Path="src/DigisensusRecorder.Capture/DigisensusRecorder.Capture.csproj" />
+    <Project Path="src/DigisensusRecorder.Probe/DigisensusRecorder.Probe.csproj" />
+  </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/src/DigisensusRecorder.Audio/DigisensusRecorder.Audio.csproj" />
+    <Project Path="shared/src/DigisensusRecorder.Cli/DigisensusRecorder.Cli.csproj" />
+    <Project Path="shared/src/DigisensusRecorder.Core/DigisensusRecorder.Core.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/DigisensusRecorder.Shots/DigisensusRecorder.Shots.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DigisensusRecorder.App.Tests/DigisensusRecorder.App.Tests.csproj" />
+    <Project Path="tests/DigisensusRecorder.Capture.Tests/DigisensusRecorder.Capture.Tests.csproj" />
+  </Folder>
+</Solution>

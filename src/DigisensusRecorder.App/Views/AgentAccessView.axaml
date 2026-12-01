@@ -1,0 +1,128 @@
+<UserControl x:Class="DigisensusRecorder.App.AgentAccessView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             xmlns:core="using:DigisensusRecorder.Core"
+             x:DataType="app:AgentAccess"
+             x:Name="Root">
+    <UserControl.Resources>
+        <ControlTheme x:Key="CommandText" TargetType="TextBox" BasedOn="{StaticResource SelectableText}">
+            <Setter Property="FontFamily" Value="{StaticResource Monospaced}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </ControlTheme>
+
+        <ControlTheme x:Key="DisclosureHeader" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="{DynamicResource Palette.Ink}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Background="{TemplateBinding Background}" />
+                </ControlTemplate>
+            </Setter>
+        </ControlTheme>
+
+        <ControlTheme x:Key="Disclosure" TargetType="Expander">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <StackPanel>
+                        <ToggleButton Theme="{StaticResource DisclosureHeader}" IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}">
+                            <StackPanel Orientation="Horizontal">
+                                <Panel Width="14" Margin="0,0,6,0">
+                                    <TextBlock x:Name="Closed" Classes="DirectionalIcon" Text="{x:Static app:Glyph.ChevronRight}" FontSize="12"
+                                               Foreground="{DynamicResource Palette.Secondary}" />
+                                    <TextBlock x:Name="Open" Classes="Icon" Text="{x:Static app:Glyph.ChevronDown}" FontSize="12"
+                                               Foreground="{DynamicResource Palette.Secondary}" IsVisible="False" />
+                                </Panel>
+                                <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                                  VerticalAlignment="Center" />
+                            </StackPanel>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" IsVisible="{TemplateBinding IsExpanded}" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:expanded /template/ TextBlock#Closed">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^:expanded /template/ TextBlock#Open">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </ControlTheme>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Text="{app:T 'AI agents'}" Classes="Heading" Margin="0,0,0,8" />
+        <Border Classes="Card" Padding="16,14">
+            <StackPanel>
+                <CheckBox Classes="Switch" IsChecked="{Binding IsEnabled}" AutomationProperties.Name="{app:T 'Let AI agents use this app'}">
+                    <StackPanel>
+                        <TextBlock Text="{app:T 'Let AI agents use this app'}" Foreground="{DynamicResource Palette.Ink}" FontSize="14" TextWrapping="Wrap" />
+                        <TextBlock Text="{app:T 'Claude Code, Codex and other agents on this computer connect over MCP or the command line. Nothing listens on the network.'}"
+                                   Classes="Secondary" FontSize="12" Margin="0,2,0,0" />
+                    </StackPanel>
+                </CheckBox>
+
+                <CheckBox Content="{app:T 'Read recordings, transcripts and notes'}" IsChecked="{Binding CanReadArchive}"
+                          IsEnabled="{Binding IsEnabled}" Margin="0,12,0,0" />
+                <CheckBox Content="{app:T 'Start and stop recordings (agents can never delete)'}" IsChecked="{Binding CanControlRecording}"
+                          IsEnabled="{Binding IsEnabled}" Margin="0,6,0,0" />
+
+                <Grid Margin="0,14,0,0" ColumnDefinitions="*,Auto,Auto" DataContext="{Binding #Root.Connection}">
+                    <Border Background="{DynamicResource Palette.Fill}" CornerRadius="6" MinHeight="30" Padding="10,0" ToolTip.Tip="{Binding Command}">
+                        <TextBox Text="{Binding Command, Mode=OneWay}" Theme="{StaticResource CommandText}" FlowDirection="LeftToRight" />
+                    </Border>
+                    <Button Grid.Column="1" Content="{Binding CopyLabel}" Classes="SoftButton" Click="Copy" Margin="10,0,0,0" />
+                    <ComboBox Grid.Column="2" ItemsSource="{Binding Clients}"
+                              DisplayMemberBinding="{Binding Title, DataType=app:AgentConnectionChoice}"
+                              SelectedValueBinding="{Binding Client, DataType=app:AgentConnectionChoice}"
+                              SelectedValue="{Binding Client}" Margin="10,0,0,0" VerticalAlignment="Center"
+                              AutomationProperties.Name="{app:T 'Agent'}" />
+                </Grid>
+
+                <DockPanel Margin="0,12,0,0" IsVisible="{Binding ServerFailure, Converter={StaticResource Shown}}">
+                    <TextBlock DockPanel.Dock="Left" Text="{x:Static app:Glyph.Warning}" Classes="Icon"
+                               Foreground="{DynamicResource Palette.RecordInk}" VerticalAlignment="Top" Margin="0,2,8,0" />
+                    <TextBlock Text="{Binding ServerFailure}" Foreground="{DynamicResource Palette.RecordInk}" TextWrapping="Wrap" />
+                </DockPanel>
+                <DockPanel Margin="0,12,0,0" IsVisible="{Binding IsListening}">
+                    <TextBlock DockPanel.Dock="Left" Text="{x:Static app:Glyph.Check}" Classes="Icon"
+                               Foreground="{DynamicResource Palette.Good}" Margin="0,0,8,0" />
+                    <TextBlock Text="{app:T 'Accepting agent commands'}" Foreground="{DynamicResource Palette.Good}" TextWrapping="Wrap" />
+                </DockPanel>
+
+                <Expander Theme="{StaticResource Disclosure}" Header="{Binding ActivityTitle}" Margin="0,12,0,0" IsVisible="{Binding HasActivity}">
+                    <StackPanel Margin="0,8,0,0">
+                        <ItemsControl ItemsSource="{Binding RecentActivity}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="core:AgentActivity">
+                                    <Grid Margin="0,0,0,8" ColumnDefinitions="Auto,*,Auto">
+                                        <TextBlock Text="{x:Static app:Glyph.Check}" Classes="Icon" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource Palette.Secondary}" IsVisible="{Binding Succeeded}" />
+                                        <TextBlock Text="{x:Static app:Glyph.Close}" Classes="Icon" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                   Foreground="{DynamicResource Palette.Record}" IsVisible="{Binding !Succeeded}" />
+                                        <StackPanel Grid.Column="1" Margin="8,0,12,0">
+                                            <TextBlock Text="{Binding Command}" FontFamily="{StaticResource Monospaced}"
+                                                       Foreground="{DynamicResource Palette.Ink}" TextTrimming="CharacterEllipsis"
+                                                       app:TextDirection.Follows="{Binding Command}" />
+                                            <TextBlock Text="{Binding Failure}" Classes="Secondary" FontSize="11" Margin="0,1,0,0"
+                                                       IsVisible="{Binding Failure, Converter={StaticResource Shown}}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding Detail}" Classes="Secondary" FontSize="11"
+                                                   TextWrapping="NoWrap" VerticalAlignment="Top" Margin="0,2,0,0" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Content="{app:T 'Clear Activity'}" Classes="SoftButton" Click="ClearActivity" HorizontalAlignment="Left" />
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
