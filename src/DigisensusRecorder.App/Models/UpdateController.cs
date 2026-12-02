@@ -10,6 +10,8 @@ public interface IUpdateController : INotifyPropertyChanged
 
     bool ComesFromStore { get; }
 
+    bool HasStorePage { get; }
+
     bool IsOutdated { get; }
 
     bool InstallsAutomatically { get; set; }
@@ -36,6 +38,8 @@ public sealed class NoUpdateController : Observable, IUpdateController
     public bool IsEnabled => false;
 
     public bool ComesFromStore => false;
+
+    public bool HasStorePage => false;
 
     public bool IsOutdated => false;
 

@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Только запись. Все остается на этом компьютере.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Ничего не покидает Ваш компьютер. Настроить расшифровку можно в любой момент в разделе «Настройки» › «Расшифровка и ИИ».",
 "On this PC": "На этом компьютере",
+"Open Microsoft Store": "Открыть магазин приложений",
 "Private, on your PC": "Конфиденциально, на Вашем компьютере",
 "Record any call on your PC": "Записывайте любые звонки на компьютере",
 "Recording now. Click the icon to stop.": "Идет запись. Остановите ее из меню значка.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Тихо запускается в фоне.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Этот компьютер не умеет записывать отдельное приложение, поэтому звонки записываются вместе со всем звуком, который воспроизводит компьютер.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Ваш адрес эл. почты будет удален, а все устройства выйдут из учетной записи. Записи на этом компьютере не затрагиваются.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Обновляйте приложение там, чтобы всегда иметь последнюю версию.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Обновите приложение в магазине приложений или менеджере пакетов, чтобы и дальше пользоваться расшифровками и сводками Digisensus.",
+"Updates come from the Microsoft Store": "Обновления приходят из магазина приложений или менеджера пакетов",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Проверяя сообщения, приложение также отправляет идентификатор, полученный на основе этого компьютера, сведения о том, только ли что оно запустилось, модель компьютера и процессор, Ваш язык, язык приложения и выбранный ИИ-сервис. Это помогает нам считать, сколько людей пользуются каждой версией. Никогда не отправляются Ваши записи, расшифровки, заметки или контакты.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack и другие приложения для звонков. Предупреждать собеседников — Ваша ответственность."
 }

@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Лише запис. Усе залишається на цьому комп’ютері.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Ніщо не залишає ваш комп’ютер. Налаштувати транскрипти можна будь-коли в меню «Параметри» › «Транскрибування та ШІ».",
 "On this PC": "На цьому комп’ютері",
+"Open Microsoft Store": "Відкрити магазин програм",
 "Private, on your PC": "Приватно, на вашому комп’ютері",
 "Record any call on your PC": "Записуйте будь-які дзвінки на комп’ютері",
 "Recording now. Click the icon to stop.": "Триває запис. Зупиніть його з меню піктограми.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Тихо запускається у фоні.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Цей комп’ютер не вміє записувати окрему програму, тому дзвінки записуються разом з усім звуком, який відтворює комп’ютер.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Вашу адресу е-пошти буде вилучено, а всі пристрої вийдуть з облікового запису. Записи на цьому комп’ютері це не зачепить.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Оновлюйте програму там, щоб завжди мати найновішу версію.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Оновіть програму в магазині програм або менеджері пакунків, щоб і далі користуватися транскриптами й підсумками Digisensus.",
+"Updates come from the Microsoft Store": "Оновлення надходять із магазину програм або менеджера пакунків",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Перевіряючи повідомлення, програма також надсилає ідентифікатор, отриманий на основі цього комп’ютера, відомості про те, чи вона щойно запустилася, модель комп’ютера й процесор, вашу мову, мову програми й вибраний ШІ-сервіс. Це допомагає нам рахувати, скільки людей користуються кожною версією. Ваші записи, транскрипти, нотатки чи контакти ніколи не надсилаються.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack та інші програми для дзвінків. Попереджати інших — ваша відповідальність."
 }

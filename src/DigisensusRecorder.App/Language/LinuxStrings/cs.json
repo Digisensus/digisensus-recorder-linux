@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Jen nahrávat. Vše zůstane na tomto počítači.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Nic neopustí váš počítač. Přepisy můžete kdykoli nastavit v Nastavení › Přepis a AI.",
 "On this PC": "Na tomto počítači",
+"Open Microsoft Store": "Otevřít obchod se softwarem",
 "Private, on your PC": "Soukromé, na vašem počítači",
 "Record any call on your PC": "Nahrávejte jakýkoli hovor na počítači",
 "Recording now. Click the icon to stop.": "Právě se nahrává. Nahrávání zastavíte z nabídky ikony.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Spouští se potichu na pozadí.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Tento počítač neumí nahrávat jednotlivé aplikace zvlášť, takže se hovory nahrávají se vším zvukem, který počítač přehrává.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Tím se odstraní vaše e-mailová adresa a odhlásí se všechna zařízení. Nahrávek na tomto počítači se to nedotkne.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Aktualizujte aplikaci tam, abyste měli vždy nejnovější verzi.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Aktualizujte aplikaci v obchodu se softwarem nebo ve správci balíčků, abyste mohli dál používat přepisy a shrnutí Digisensus.",
+"Updates come from the Microsoft Store": "Aktualizace přicházejí z obchodu se softwarem nebo ze správce balíčků",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Když aplikace hledá zprávy, odešle také identifikátor odvozený z tohoto počítače, informaci, zda byla aplikace právě spuštěna, model počítače a procesor, váš jazyk, jazyk aplikace a zvolenou službu AI. Pomáhá nám to zjistit, kolik lidí používá jednotlivé verze. Nikdy neodesílá vaše nahrávky, přepisy, poznámky ani kontakty.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Hovory přes Zoom, Meet, Teams, Slack a další aplikace pro hovory. Informovat ostatní je na vás."
 }

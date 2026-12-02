@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "บันทึกอย่างเดียว ทุกอย่างอยู่บนคอมพิวเตอร์เครื่องนี้",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "ไม่มีข้อมูลออกจากคอมพิวเตอร์ของคุณ คุณตั้งค่าข้อความถอดเสียงได้ทุกเมื่อในการตั้งค่า › การถอดเสียงและ AI",
 "On this PC": "บนคอมพิวเตอร์เครื่องนี้",
+"Open Microsoft Store": "เปิดร้านซอฟต์แวร์",
 "Private, on your PC": "เป็นส่วนตัว อยู่บนคอมพิวเตอร์ของคุณ",
 "Record any call on your PC": "บันทึกทุกการโทรบนคอมพิวเตอร์ของคุณ",
 "Recording now. Click the icon to stop.": "กำลังบันทึก หยุดได้จากเมนูของไอคอน",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "เริ่มทำงานเงียบๆ ในเบื้องหลัง",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "คอมพิวเตอร์เครื่องนี้ไม่สามารถบันทึกเสียงแยกเฉพาะแอปเดียวได้ การโทรจึงถูกบันทึกพร้อมเสียงทั้งหมดที่คอมพิวเตอร์เล่น",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "การดำเนินการนี้จะลบที่อยู่อีเมลของคุณและลงชื่อออกจากทุกอุปกรณ์ ไฟล์บันทึกบนคอมพิวเตอร์เครื่องนี้จะไม่ได้รับผลกระทบ",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "อัปเดตแอปที่นั่นเพื่อให้มีเวอร์ชันล่าสุดเสมอ",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "อัปเดตแอปในร้านซอฟต์แวร์หรือตัวจัดการแพ็กเกจของคุณเพื่อใช้ข้อความถอดเสียงและสรุปของ Digisensus ต่อไป",
+"Updates come from the Microsoft Store": "อัปเดตมาจากร้านซอฟต์แวร์หรือตัวจัดการแพ็กเกจของคุณ",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "เมื่อแอปตรวจหาข้อความ แอปจะส่งตัวระบุที่สร้างจากคอมพิวเตอร์เครื่องนี้ สถานะว่าแอปเพิ่งเริ่มทำงานหรือไม่ รุ่นของคอมพิวเตอร์และโปรเซสเซอร์ ภาษาของคุณ ภาษาของแอป และบริการ AI ที่คุณเลือกไปด้วย ข้อมูลนี้ช่วยให้เรานับจำนวนผู้ใช้แต่ละเวอร์ชัน โดยจะไม่ส่งไฟล์บันทึก ข้อความถอดเสียง โน้ต หรือรายชื่อติดต่อของคุณเลย",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack และแอปโทรอื่นๆ การแจ้งผู้อื่นเป็นหน้าที่ของคุณ"
 }

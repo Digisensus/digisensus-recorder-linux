@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "仅录音。所有内容都保留在此电脑上。",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "所有内容都不会离开你的电脑。你可以随时在“设置” › “转录与 AI”中设置转录。",
 "On this PC": "此电脑上",
+"Open Microsoft Store": "打开软件商店",
 "Private, on your PC": "私密，保存在你的电脑上",
 "Record any call on your PC": "在电脑上录下任何通话",
 "Recording now. Click the icon to stop.": "正在录音。可从图标菜单停止。",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "在后台静默启动。",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "此电脑无法单独录制某一个 App，因此通话会连同电脑播放的所有声音一起录制。",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "这将移除你的电子邮件地址并让所有设备退出登录。此电脑上的录音不受影响。",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "请在那里更新应用，以始终使用最新版本。",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "请在软件商店或软件包管理器中更新应用，以继续使用 Digisensus 转录和摘要。",
+"Updates come from the Microsoft Store": "更新来自软件商店或软件包管理器",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "App 检查消息时，还会发送一个由此电脑派生的标识符，以及 App 是否刚刚启动、电脑型号和处理器、你的语言、App 的语言和你选择的 AI 服务。这有助于我们统计每个版本的使用人数。绝不会发送你的录音、转录文本、笔记或联系人。",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom、Meet、Teams、Slack 和其他通话 App。告知他人是你的责任。"
 }

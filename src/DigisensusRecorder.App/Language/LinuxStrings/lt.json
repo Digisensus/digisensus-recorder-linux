@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Tiesiog įrašykite. Viskas lieka šiame kompiuteryje.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Niekas nepalieka jūsų kompiuterio. Stenogramas galite nustatyti bet kada skiltyje Nustatymai › Transkribavimas ir DI.",
 "On this PC": "Šiame kompiuteryje",
+"Open Microsoft Store": "Atidaryti programų parduotuvę",
 "Private, on your PC": "Privatu, jūsų kompiuteryje",
 "Record any call on your PC": "Įrašykite bet kokį skambutį savo kompiuteryje",
 "Recording now. Click the icon to stop.": "Įrašoma. Sustabdykite iš piktogramos meniu.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Tyliai paleidžiama fone.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Šis kompiuteris negali įrašyti atskiros programos garso, todėl skambučiai įrašomi kartu su visu kompiuterio leidžiamu garsu.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Bus pašalintas jūsų el. pašto adresas ir atjungti visi įrenginiai. Įrašams šiame kompiuteryje tai neturės įtakos.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Atnaujinkite programą ten, kad visada turėtumėte naujausią versiją.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Atnaujinkite programą programų parduotuvėje arba paketų tvarkytuvėje, kad galėtumėte toliau naudotis Digisensus stenogramomis ir santraukomis.",
+"Updates come from the Microsoft Store": "Naujiniai gaunami iš programų parduotuvės arba paketų tvarkytuvės",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Kai programa tikrina, ar yra žinučių, ji taip pat siunčia iš šio kompiuterio išvestą identifikatorių, ar programa ką tik paleista, kompiuterio modelį ir procesorių, jūsų kalbą, programos kalbą ir pasirinktą DI paslaugą. Tai padeda mums suskaičiuoti, kiek žmonių naudoja kiekvieną versiją. Jūsų įrašai, stenogramos, pastabos ar kontaktai niekada nesiunčiami.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack ir kitos skambučių programos. Pranešti kitiems – jūsų atsakomybė."
 }

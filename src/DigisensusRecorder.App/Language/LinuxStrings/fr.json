@@ -4,10 +4,11 @@
 "Always ready in the system tray.": "Toujours disponible dans la barre supérieure ou le tableau de bord.",
 "Auto-record is off. Click to record by hand.": "Enregistrement auto désactivé. Enregistrez manuellement depuis le menu de l’icône.",
 "Click the icon any time to record or open the app": "Utilisez le menu de l’icône à tout moment pour enregistrer ou ouvrir l’app",
-"Digisensus Recorder lives in your system tray. Two last choices:": "Digisensus Recorder se trouve dans votre barre supérieure ou votre tableau de bord. Deux derniers choix\u00A0:",
+"Digisensus Recorder lives in your system tray. Two last choices:": "Digisensus Recorder se trouve dans votre barre supérieure ou votre tableau de bord. Deux derniers choix :",
 "Just record. Everything stays on this PC.": "Enregistrez, tout simplement. Tout reste sur cet ordinateur.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Rien ne quitte votre ordinateur. Vous pouvez configurer les transcriptions à tout moment dans Réglages › Transcription et IA.",
 "On this PC": "Sur cet ordinateur",
+"Open Microsoft Store": "Ouvrir la logithèque",
 "Private, on your PC": "Privé, sur votre ordinateur",
 "Record any call on your PC": "Enregistrez n’importe quel appel sur votre ordinateur",
 "Recording now. Click the icon to stop.": "Enregistrement en cours. Arrêtez-le depuis le menu de l’icône.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Démarre discrètement en arrière-plan.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Cet ordinateur ne peut pas enregistrer une app séparément, les appels sont donc enregistrés avec tout le son émis par l’ordinateur.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Votre adresse e-mail sera supprimée et tous vos appareils seront déconnectés. Les enregistrements sur cet ordinateur ne sont pas concernés.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Mettez-y l'app à jour pour toujours avoir la dernière version.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Mettez l'app à jour depuis votre logithèque ou votre gestionnaire de paquets pour continuer à utiliser les transcriptions et résumés Digisensus.",
+"Updates come from the Microsoft Store": "Les mises à jour proviennent de votre logithèque ou de votre gestionnaire de paquets",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Lorsque l’app vérifie les messages, elle envoie aussi un identifiant dérivé de cet ordinateur, l’indication d’un démarrage récent de l’app, le modèle d’ordinateur et le processeur, votre langue, la langue de l’app et le service d’IA choisi. Cela nous aide à compter le nombre d’utilisateurs de chaque version. Jamais vos enregistrements, transcriptions, notes ou contacts.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack et autres apps d’appel. C’est à vous de prévenir les autres."
 }

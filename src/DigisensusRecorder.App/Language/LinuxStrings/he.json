@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "רק הקלטה. הכול נשאר במחשב הזה.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "שום דבר לא יוצא מהמחשב. אפשר להגדיר תמלילים בכל עת בהגדרות › תמלול ו-AI.",
 "On this PC": "במחשב הזה",
+"Open Microsoft Store": "פתח את חנות התוכנה",
 "Private, on your PC": "פרטי, במחשב שלך",
 "Record any call on your PC": "הקלט כל שיחה במחשב",
 "Recording now. Click the icon to stop.": "מקליט עכשיו. עצור מתפריט הצלמית.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "מופעל בשקט ברקע.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "המחשב הזה לא יכול להקליט אפליקציה אחת בנפרד, ולכן השיחות מוקלטות עם כל הצלילים שהמחשב משמיע.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "פעולה זו מסירה את כתובת הדוא״ל שלך ומנתקת את כל המכשירים. ההקלטות במחשב הזה לא מושפעות.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "עדכן את האפליקציה שם כדי שתמיד תהיה לך הגרסה האחרונה.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "עדכן את האפליקציה בחנות התוכנה או במנהל החבילות כדי להמשיך להשתמש בתמלילים ובסיכומים של Digisensus.",
+"Updates come from the Microsoft Store": "העדכונים מגיעים מחנות התוכנה או ממנהל החבילות שלך",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "כשהאפליקציה בודקת אם יש הודעות, היא שולחת גם מזהה שנגזר מהמחשב הזה, האם האפליקציה הופעלה זה עתה, דגם המחשב והמעבד, השפה שלך, שפת האפליקציה ואיזה שירות AI בחרת. זה עוזר לנו לספור כמה אנשים משתמשים בכל גרסה. לעולם לא את ההקלטות, התמלילים, ההערות או אנשי הקשר שלך.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "שיחות Zoom, Meet, Teams, Slack ואפליקציות שיחה אחרות. האחריות ליידע אחרים היא שלך."
 }

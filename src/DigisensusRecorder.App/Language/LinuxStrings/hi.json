@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "बस रिकॉर्ड करें। सब कुछ इसी कंप्यूटर पर रहता है।",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "कुछ भी आपके कंप्यूटर से बाहर नहीं जाता। आप कभी भी सेटिंग्ज़ › ट्रांसक्रिप्शन और AI में ट्रांसक्रिप्ट सेट अप कर सकते हैं।",
 "On this PC": "इस कंप्यूटर पर",
+"Open Microsoft Store": "सॉफ़्टवेयर स्टोर खोलें",
 "Private, on your PC": "निजी, आपके कंप्यूटर पर",
 "Record any call on your PC": "अपने कंप्यूटर पर कोई भी कॉल रिकॉर्ड करें",
 "Recording now. Click the icon to stop.": "अभी रिकॉर्ड हो रहा है। आइकन के मेनू से रोकें।",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "बैकग्राउंड में चुपचाप शुरू होता है।",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "यह कंप्यूटर किसी एक ऐप को अलग से रिकॉर्ड नहीं कर सकता, इसलिए कॉल कंप्यूटर पर बजने वाली सभी आवाज़ों के साथ रिकॉर्ड होती हैं।",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "इससे आपका ईमेल पता हट जाएगा और सभी डिवाइस साइन आउट हो जाएँगे। इस कंप्यूटर की रिकॉर्डिंग पर कोई असर नहीं पड़ेगा।",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "हमेशा नया संस्करण पाने के लिए ऐप को वहीं अपडेट करें।",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Digisensus ट्रांसक्रिप्ट और सारांश इस्तेमाल करते रहने के लिए ऐप को अपने सॉफ़्टवेयर स्टोर या पैकेज मैनेजर में अपडेट करें।",
+"Updates come from the Microsoft Store": "अपडेट आपके सॉफ़्टवेयर स्टोर या पैकेज मैनेजर से आते हैं",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "जब ऐप संदेशों की जाँच करता है, तो वह इस कंप्यूटर से बना एक पहचानकर्ता भी भेजता है, साथ ही यह कि ऐप अभी शुरू हुआ है या नहीं, कंप्यूटर का मॉडल और प्रोसेसर, आपकी भाषा, ऐप की भाषा और आपने कौन-सी AI सेवा चुनी है। इससे हमें यह गिनने में मदद मिलती है कि हर संस्करण कितने लोग इस्तेमाल करते हैं। आपकी रिकॉर्डिंग, ट्रांसक्रिप्ट, नोट्स या संपर्क कभी नहीं भेजे जाते।",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack और दूसरे कॉलिंग ऐप। दूसरों को बताना आपकी ज़िम्मेदारी है।"
 }

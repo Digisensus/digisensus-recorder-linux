@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Sadece kaydedin. Her şey bu bilgisayarda kalır.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Hiçbir şey bilgisayarınızdan çıkmaz. Transkriptleri istediğiniz zaman Ayarlar › Transkripsiyon ve YZ bölümünden ayarlayabilirsiniz.",
 "On this PC": "Bu bilgisayarda",
+"Open Microsoft Store": "Yazılım Mağazasını Aç",
 "Private, on your PC": "Gizli, bilgisayarınızda",
 "Record any call on your PC": "Bilgisayarınızda her görüşmeyi kaydedin",
 "Recording now. Click the icon to stop.": "Şu anda kaydediliyor. Simgenin menüsünden durdurun.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Arka planda sessizce başlar.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Bu bilgisayar tek bir uygulamayı ayrı olarak kaydedemiyor; bu yüzden görüşmeler bilgisayarın çaldığı tüm seslerle birlikte kaydedilir.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Bu işlem e-posta adresinizi kaldırır ve tüm aygıtlarda oturumu kapatır. Bu bilgisayardaki kayıtlar etkilenmez.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Her zaman en son sürüme sahip olmak için uygulamayı oradan güncelleyin.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Digisensus transkriptlerini ve özetlerini kullanmaya devam etmek için uygulamayı yazılım mağazanızda veya paket yöneticinizde güncelleyin.",
+"Updates come from the Microsoft Store": "Güncellemeler yazılım mağazanızdan veya paket yöneticinizden gelir",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Uygulama mesajları denetlerken bu bilgisayardan türetilmiş bir tanımlayıcıyı, uygulamanın yeni başlatılıp başlatılmadığını, bilgisayar modelini ve işlemcisini, dilinizi, uygulamanın dilini ve seçtiğiniz YZ hizmetini de gönderir. Bu, her sürümü kaç kişinin kullandığını saymamıza yardımcı olur. Kayıtlarınız, transkriptleriniz, notlarınız veya kişileriniz asla gönderilmez.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack ve diğer görüşme uygulamaları. Karşı tarafa bildirmek size kalmış."
 }

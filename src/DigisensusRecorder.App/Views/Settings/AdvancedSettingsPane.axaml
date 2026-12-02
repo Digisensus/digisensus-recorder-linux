@@ -33,7 +33,8 @@
                         </app:SettingsRow>
                     </app:DividedStack>
                     <app:SettingsRow Title="{Binding StoreStatus}" Detail="{Binding StoreAdvice}" IsVisible="{Binding ComesFromStore}">
-                        <Button Classes="SoftButton" Content="{app:T 'Open Microsoft Store'}" Command="{Binding OpenStore}" />
+                        <Button Classes="SoftButton" Content="{app:T 'Open Microsoft Store'}" Command="{Binding OpenStore}"
+                                IsVisible="{Binding HasStorePage}" />
                     </app:SettingsRow>
                     <TextBlock Classes="Secondary" Margin="16,12" TextWrapping="Wrap"
                                Text="{app:T 'This is a local build, which doesn\'t update itself. Release builds check for updates at launch and every 24 hours.'}"

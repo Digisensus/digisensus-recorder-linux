@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Gewoon opnemen. Alles blijft op deze computer.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Er verlaat niets je computer. Je kunt transcripten altijd instellen via Instellingen › Transcriptie en AI.",
 "On this PC": "Op deze computer",
+"Open Microsoft Store": "Open de softwarewinkel",
 "Private, on your PC": "Privé, op je computer",
 "Record any call on your PC": "Neem elk gesprek op je computer op",
 "Recording now. Click the icon to stop.": "Er wordt opgenomen. Stop via het menu van het symbool.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Start onopvallend op de achtergrond.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Deze computer kan niet één app apart opnemen, dus gesprekken worden opgenomen met al het geluid dat de computer afspeelt.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Hiermee wordt je e-mailadres verwijderd en worden alle apparaten uitgelogd. Opnamen op deze computer blijven ongemoeid.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Werk de app daar bij om altijd de nieuwste versie te hebben.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Werk de app bij via je softwarewinkel of pakketbeheerder om Digisensus-transcripten en -samenvattingen te blijven gebruiken.",
+"Updates come from the Microsoft Store": "Updates komen uit je softwarewinkel of pakketbeheerder",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Als de app op berichten controleert, stuurt hij ook een ID die van deze computer is afgeleid, of de app net is gestart, het computermodel en de processor, je taal, de taal van de app en welke AI-dienst je hebt gekozen. Zo kunnen we tellen hoeveel mensen elke versie gebruiken. Nooit je opnamen, transcripten, notities of contacten.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack en andere bel-apps. Anderen inlichten is aan jou."
 }

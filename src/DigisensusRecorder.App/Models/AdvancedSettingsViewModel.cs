@@ -47,6 +47,8 @@ public sealed class AdvancedSettingsViewModel : Observable
 
     public bool ComesFromStore => Updates.ComesFromStore;
 
+    public bool HasStorePage => Updates.HasStorePage;
+
     public bool IsLocalBuild => !Updates.IsEnabled && !Updates.ComesFromStore;
 
     public string StoreStatus => Updates.IsOutdated ? L.T("This version is out of date") : L.T("Updates come from the Microsoft Store");

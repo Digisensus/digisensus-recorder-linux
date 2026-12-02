@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "録音のみ。すべてこのPC内に保存されます。",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "データがPCの外に出ることはありません。文字起こしは「設定」›「文字起こしとAI」でいつでも設定できます。",
 "On this PC": "このPC上",
+"Open Microsoft Store": "ソフトウェアストアを開く",
 "Private, on your PC": "プライベート、PC内に保存",
 "Record any call on your PC": "PCであらゆる通話を録音",
 "Recording now. Click the icon to stop.": "録音中です。アイコンのメニューから停止できます。",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "バックグラウンドで静かに起動します。",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "このPCではAppごとに分けて録音できないため、通話はPCで再生されるすべての音と一緒に録音されます。",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "メールアドレスが削除され、すべてのデバイスからサインアウトされます。このPC上の録音には影響しません。",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "そこでアプリをアップデートすると、常に最新バージョンを利用できます。",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Digisensusの文字起こしと要約を引き続き使用するには、ソフトウェアストアまたはパッケージマネージャーでアプリをアップデートしてください。",
+"Updates come from the Microsoft Store": "アップデートはソフトウェアストアまたはパッケージマネージャーから配信されます",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Appがメッセージを確認する際に、このPCから生成した識別子、Appが起動した直後かどうか、PCのモデルとプロセッサ、お使いの言語、Appの言語、選択したAIサービスも送信します。これは各バージョンの利用者数の把握に役立ちます。録音、文字起こし、メモ、連絡先が送信されることはありません。",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom、Meet、Teams、Slack、その他の通話App。相手への告知はユーザの責任です。"
 }

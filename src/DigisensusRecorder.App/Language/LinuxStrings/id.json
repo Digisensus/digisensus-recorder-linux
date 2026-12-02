@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Cukup rekam. Semuanya tetap di komputer ini.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Tidak ada yang keluar dari komputer Anda. Anda dapat menyiapkan transkrip kapan saja di Pengaturan › Transkripsi & AI.",
 "On this PC": "Di komputer ini",
+"Open Microsoft Store": "Buka Toko Perangkat Lunak",
 "Private, on your PC": "Pribadi, di komputer Anda",
 "Record any call on your PC": "Rekam panggilan apa pun di komputer Anda",
 "Recording now. Click the icon to stop.": "Sedang merekam. Hentikan dari menu ikon.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Berjalan diam-diam di latar belakang.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Komputer ini tidak dapat merekam satu app saja, sehingga panggilan direkam bersama semua suara yang diputar komputer.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Tindakan ini menghapus alamat email Anda dan mengeluarkan semua perangkat. Rekaman di komputer ini tidak terpengaruh.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Perbarui aplikasi di sana agar selalu memiliki versi terbaru.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Perbarui aplikasi di toko perangkat lunak atau pengelola paket Anda untuk terus menggunakan transkrip dan ringkasan Digisensus.",
+"Updates come from the Microsoft Store": "Pembaruan berasal dari toko perangkat lunak atau pengelola paket Anda",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Saat app memeriksa pesan, app juga mengirim pengenal yang berasal dari komputer ini, apakah app baru saja dimulai, model komputer dan prosesor, bahasa Anda, bahasa app, dan layanan AI yang Anda pilih. Ini membantu kami menghitung berapa banyak orang yang menggunakan setiap versi. Rekaman, transkrip, catatan, atau kontak Anda tidak pernah dikirim.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack, dan app panggilan lainnya. Memberi tahu orang lain adalah tanggung jawab Anda."
 }

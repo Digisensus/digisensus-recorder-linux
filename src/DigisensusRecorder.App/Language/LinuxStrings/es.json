@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Solo graba. Todo se queda en este ordenador.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Nada sale de tu ordenador. Puedes configurar las transcripciones cuando quieras en Ajustes › Transcripción e IA.",
 "On this PC": "En este ordenador",
+"Open Microsoft Store": "Abrir la tienda de software",
 "Private, on your PC": "Privado, en tu ordenador",
 "Record any call on your PC": "Graba cualquier llamada en tu ordenador",
 "Recording now. Click the icon to stop.": "Grabando. Detén la grabación desde el menú del icono.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Se abre discretamente en segundo plano.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Este ordenador no puede grabar una sola app por separado, así que las llamadas se graban con todo el sonido que reproduce el ordenador.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Se eliminará tu dirección de correo y se cerrará la sesión en todos los dispositivos. Las grabaciones de este ordenador no se verán afectadas.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Actualiza la app allí para tener siempre la última versión.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Actualiza la app en tu tienda de software o gestor de paquetes para seguir usando las transcripciones y resúmenes de Digisensus.",
+"Updates come from the Microsoft Store": "Las actualizaciones llegan desde tu tienda de software o gestor de paquetes",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Cuando la app busca mensajes, también envía un identificador derivado de este ordenador, si la app acaba de abrirse, el modelo de ordenador y el procesador, tu idioma, el idioma de la app y el servicio de IA que elegiste. Nos ayuda a contar cuántas personas usan cada versión. Nunca tus grabaciones, transcripciones, notas ni contactos.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack y otras apps de llamadas. Avisar a los demás es responsabilidad tuya."
 }

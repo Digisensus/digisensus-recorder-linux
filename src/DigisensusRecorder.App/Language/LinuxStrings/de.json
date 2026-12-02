@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Einfach aufnehmen. Alles bleibt auf diesem Computer.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Nichts verlässt Ihren Computer. Transkripte können Sie jederzeit unter Einstellungen › Transkription & KI einrichten.",
 "On this PC": "Auf diesem Computer",
+"Open Microsoft Store": "Software-Store öffnen",
 "Private, on your PC": "Privat, auf Ihrem Computer",
 "Record any call on your PC": "Jeden Anruf auf Ihrem Computer aufnehmen",
 "Recording now. Click the icon to stop.": "Aufnahme läuft. Stoppen über das Menü des Symbols.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Startet unauffällig im Hintergrund.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Dieser Computer kann keine einzelne App getrennt aufnehmen, daher werden Anrufe mit dem gesamten Ton aufgenommen, den der Computer wiedergibt.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Dadurch wird Ihre E-Mail-Adresse entfernt und alle Geräte werden abgemeldet. Aufnahmen auf diesem Computer sind nicht betroffen.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Aktualisieren Sie die App dort, um immer die neueste Version zu haben.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Aktualisieren Sie die App in Ihrem Software-Store oder Ihrer Paketverwaltung, um weiterhin Transkripte und Zusammenfassungen von Digisensus zu nutzen.",
+"Updates come from the Microsoft Store": "Updates kommen aus Ihrem Software-Store oder Ihrer Paketverwaltung",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Wenn die App nach Nachrichten sucht, sendet sie auch eine von diesem Computer abgeleitete Kennung, ob die App gerade gestartet wurde, das Computermodell und den Prozessor, Ihre Sprache, die Sprache der App und welchen KI-Dienst Sie gewählt haben. So können wir zählen, wie viele Personen jede Version nutzen. Niemals Ihre Aufnahmen, Transkripte, Notizen oder Kontakte.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack und andere Anruf-Apps. Andere zu informieren, liegt bei Ihnen."
 }

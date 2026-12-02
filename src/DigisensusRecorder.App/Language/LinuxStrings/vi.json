@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Chỉ ghi âm. Mọi thứ ở lại trên máy tính này.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Không có gì rời khỏi máy tính của bạn. Bạn có thể thiết lập bản chép lời bất cứ lúc nào trong Cài đặt › Chép lời & AI.",
 "On this PC": "Trên máy tính này",
+"Open Microsoft Store": "Mở cửa hàng phần mềm",
 "Private, on your PC": "Riêng tư, trên máy tính của bạn",
 "Record any call on your PC": "Ghi âm mọi cuộc gọi trên máy tính",
 "Recording now. Click the icon to stop.": "Đang ghi âm. Dừng từ menu của biểu tượng.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Khởi động lặng lẽ trong nền.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Máy tính này không thể ghi riêng từng ứng dụng, nên cuộc gọi được ghi cùng với mọi âm thanh máy tính phát ra.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Thao tác này xóa địa chỉ email của bạn và đăng xuất mọi thiết bị. Các bản ghi trên máy tính này không bị ảnh hưởng.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Hãy cập nhật ứng dụng ở đó để luôn có phiên bản mới nhất.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Hãy cập nhật ứng dụng trong cửa hàng phần mềm hoặc trình quản lý gói để tiếp tục dùng bản chép lời và tóm tắt của Digisensus.",
+"Updates come from the Microsoft Store": "Bản cập nhật đến từ cửa hàng phần mềm hoặc trình quản lý gói của bạn",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Khi kiểm tra tin nhắn, ứng dụng cũng gửi một mã định danh được tạo từ máy tính này, việc ứng dụng có vừa khởi động hay không, kiểu máy tính và bộ xử lý, ngôn ngữ của bạn, ngôn ngữ của ứng dụng và dịch vụ AI bạn đã chọn. Điều này giúp chúng tôi đếm số người dùng mỗi phiên bản. Không bao giờ gửi bản ghi, bản chép lời, ghi chú hay danh bạ của bạn.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack và các ứng dụng gọi khác. Việc báo cho người khác là trách nhiệm của bạn."
 }

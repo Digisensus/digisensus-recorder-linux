@@ -38,7 +38,7 @@ Calls are recorded with the other side on the left channel and your microphone o
 
 Recording is free with no account, and nothing is uploaded unless you ask for a transcript. Try Digisensus on your first 3 calls with no sign-up and no email; after that it stays free, up to 3 hours of transcripts a day, once you sign in with your email (no password). Digisensus transcribes calls in [100 languages](docs/screenshots/languages.png) and detects the language by itself. When several people speak on the other side, a transcript made by Digisensus tells them apart as Speaker 1, Speaker 2 and so on, and you can give each of them a name. Or use your own server (any OpenAI-compatible speech-to-text and chat server, such as Ollama or LM Studio), or a cloud AI provider with your own API key. Or skip AI entirely.
 
-Every 15 minutes while it runs, the app checks for messages from Digisensus, sending its version, the name and version of your Linux distribution and whether it is the AppImage or a store package. While you are not signed in, it also asks at launch whether the free calls are offered where you are, with the same details. Unless you turn off Settings › Advanced › Share usage statistics, the message check also carries an identifier derived from your computer (a one-way hash, not a serial number), whether the app just started, the computer's model and processor, your preferred language, the language the app is shown in and which AI service you chose (Digisensus, your own or none, and for your own the kind, such as Ollama or OpenAI, never its address or key). The free calls are counted per computer, so starting them sends that identifier and the computer's name even when usage statistics are off. Recordings, transcripts and notes are never part of any of this.
+Every 15 minutes while it runs, the app checks for messages from Digisensus, sending its version, the name and version of your Linux distribution and how it was installed (the AppImage, a package such as the one in the AUR, or a store). While you are not signed in, it also asks at launch whether the free calls are offered where you are, with the same details. Unless you turn off Settings › Advanced › Share usage statistics, the message check also carries an identifier derived from your computer (a one-way hash, not a serial number), whether the app just started, the computer's model and processor, your preferred language, the language the app is shown in and which AI service you chose (Digisensus, your own or none, and for your own the kind, such as Ollama or OpenAI, never its address or key). The free calls are counted per computer, so starting them sends that identifier and the computer's name even when usage statistics are off. Recordings, transcripts and notes are never part of any of this.
 
 ## Layout
 
@@ -81,6 +81,12 @@ RID=linux-arm64 ./package.sh
 This writes `dist/Digisensus-Recorder-<version>-<build>-linux-<arch>.AppImage`. It needs `mksquashfs` (squashfs-tools), or Docker to run it in, and downloads the AppImage runtime from the [AppImage project](https://github.com/AppImage/type2-runtime), checking it against the SHA-256 written in the script. The AppImage carries .NET and ICU; it uses the system's X11 libraries, fontconfig and `libpulse`.
 
 Started from an AppImage, the app writes a launcher into `~/.local/share/applications`, its icon, and a `recorder` command into `~/.local/bin`, all pointing at the AppImage file wherever it is. It leaves launchers and commands it did not write alone.
+
+## Packages
+
+A package can carry the same files as the AppImage: the contents of `usr/lib/digisensus-recorder`, a launcher and the icon. It says who installed the app in a file named `install-source` next to the program, holding one lowercase word (`aur`, for instance). A copy with that file reports the word in the check described above and leaves updating to the package: Settings says that updates come from your software store or package manager.
+
+`packaging/aur.sh <version> <build> <x64 AppImage> <arm64 AppImage>` writes the `PKGBUILD` and `.SRCINFO` of [digisensus-recorder-bin](https://aur.archlinux.org/packages/digisensus-recorder-bin) for the [Arch User Repository](https://aur.archlinux.org), which takes the AppImages from this repository's release and unpacks them into `/opt/digisensus-recorder`.
 
 ## Updates
 

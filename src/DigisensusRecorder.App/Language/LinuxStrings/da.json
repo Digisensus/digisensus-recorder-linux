@@ -8,6 +8,7 @@
 "Just record. Everything stays on this PC.": "Bare optag. Alt bliver på denne computer.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Intet forlader din computer. Du kan altid konfigurere udskrifter i Indstillinger › Transskription og AI.",
 "On this PC": "På denne computer",
+"Open Microsoft Store": "Åbn softwarebutikken",
 "Private, on your PC": "Privat, på din computer",
 "Record any call on your PC": "Optag ethvert opkald på din computer",
 "Recording now. Click the icon to stop.": "Optager nu. Stop fra symbolets menu.",
@@ -19,6 +20,9 @@
 "Starts quietly in the system tray.": "Starter diskret i baggrunden.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "Denne computer kan ikke optage én app for sig, så opkald optages med al den lyd, computeren afspiller.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "Dette fjerner din e-mailadresse og logger alle enheder ud. Optagelser på denne computer påvirkes ikke.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Opdater appen der for altid at have den nyeste version.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Opdater appen i din softwarebutik eller pakkehåndtering for at blive ved med at bruge Digisensus' udskrifter og resuméer.",
+"Updates come from the Microsoft Store": "Opdateringer kommer fra din softwarebutik eller pakkehåndtering",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "Når appen søger efter beskeder, sender den også et id, der er afledt af denne computer, om appen lige er startet, computermodellen og processoren, dit sprog, appens sprog og hvilken AI-tjeneste du har valgt. Det hjælper os med at tælle, hvor mange der bruger hver version. Aldrig dine optagelser, udskrifter, noter eller kontakter.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Opkald i Zoom, Meet, Teams, Slack og andre opkaldsapps. Det er op til dig at fortælle det til andre."
 }

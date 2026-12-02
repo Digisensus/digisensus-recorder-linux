@@ -46,7 +46,8 @@ public sealed class LinuxUpdateController : Observable, IUpdateController
         this.links = links;
         this.image = image;
         this.architecture = architecture;
-        ComesFromStore = app.Distribution == LinuxAppInfo.LinuxFlatpak;
+        ComesFromStore = app.IsUpdatedFromOutside;
+        HasStorePage = app.HasStorePage;
         IsEnabled = app.Distribution == LinuxAppInfo.LinuxDirect && updates.CanVerify && image is { CanBeReplaced: true };
         installsAutomatically = settings.GetOptionalBool(AutomaticKey) ?? true;
         includesBetas = settings.GetBool(BetasKey);
@@ -66,6 +67,8 @@ public sealed class LinuxUpdateController : Observable, IUpdateController
     public bool IsEnabled { get; }
 
     public bool ComesFromStore { get; }
+
+    public bool HasStorePage { get; }
 
     public bool IsOutdated
     {
@@ -124,7 +127,10 @@ public sealed class LinuxUpdateController : Observable, IUpdateController
         else if (IsEnabled) _ = CheckAsync(download: true);
     }
 
-    public void OpenStore() => links.Open(StoreUpdates);
+    public void OpenStore()
+    {
+        if (HasStorePage) links.Open(StoreUpdates);
+    }
 
     private void UpdateRequired()
     {

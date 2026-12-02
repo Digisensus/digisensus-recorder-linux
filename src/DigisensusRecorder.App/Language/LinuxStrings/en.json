@@ -7,6 +7,7 @@
 "Just record. Everything stays on this PC.": "Just record. Everything stays on this computer.",
 "Nothing leaves your PC. You can set up transcripts any time in Settings › Transcription & AI.": "Nothing leaves your computer. You can set up transcripts any time in Settings › Transcription & AI.",
 "On this PC": "On this computer",
+"Open Microsoft Store": "Open Software Store",
 "Private, on your PC": "Private, on your computer",
 "Record any call on your PC": "Record any call on your computer",
 "Recording now. Click the icon to stop.": "Recording now. Stop from the icon's menu.",
@@ -17,6 +18,9 @@
 "Starts quietly in the system tray.": "Starts quietly in the background.",
 "This PC can't record one app at a time, so calls are recorded with all the sound the PC plays.": "This computer can't record one app at a time, so calls are recorded with all the sound it plays.",
 "This removes your email address and signs out every device. Recordings on this PC are not affected.": "This removes your email address and signs out every device. Recordings on this computer are not affected.",
+"Turn on app updates in Microsoft Store › Settings to always have the latest version.": "Update the app there to always have the latest version.",
+"Update in the Microsoft Store to keep using Digisensus transcripts and summaries.": "Update the app in your software store or package manager to keep using Digisensus transcripts and summaries.",
+"Updates come from the Microsoft Store": "Updates come from your software store or package manager",
 "When the app checks for messages, it also sends an identifier derived from this PC, whether the app just started, the PC model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.": "When the app checks for messages, it also sends an identifier derived from this computer, whether the app just started, the computer model and processor, your language, the app's language and which AI service you chose. It helps us count how many people use each version. Never your recordings, transcripts, notes or contacts.",
 "Zoom, Meet, Teams, WhatsApp and phone calls. Telling others is up to you.": "Zoom, Meet, Teams, Slack and other call apps. Telling others is up to you."
 }
