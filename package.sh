@@ -13,11 +13,13 @@ RUNTIME_RELEASE=20251108
 case "$RID" in
     linux-x64)
         ARCH=x64
+        MACHINE=x86_64
         RUNTIME_NAME=runtime-x86_64
         RUNTIME_SHA256=2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
         ;;
     linux-arm64)
         ARCH=arm64
+        MACHINE=aarch64
         RUNTIME_NAME=runtime-aarch64
         RUNTIME_SHA256=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
         ;;
@@ -30,8 +32,8 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 AVALONIA_TELEMETRY_OPTOUT=1
 ID=com.digisensus.recorder
 STAGE="${STAGE:-dist/AppDir-$RID}"
 APP="$STAGE/usr/lib/digisensus-recorder"
-SQUASHFS="dist/Digisensus-Recorder-$VERSION-$BUILD-linux-$ARCH.squashfs"
-APPIMAGE="dist/Digisensus-Recorder-$VERSION-$BUILD-linux-$ARCH.AppImage"
+SQUASHFS="dist/Digisensus-Recorder-$VERSION-$BUILD-$MACHINE.squashfs"
+APPIMAGE="dist/Digisensus-Recorder-$VERSION-$BUILD-$MACHINE.AppImage"
 PACKAGING_IMAGE="${PACKAGING_IMAGE:-digisensus-recorder-packaging}"
 
 sha256() {
@@ -57,8 +59,11 @@ with open(path, "w") as file:
     json.dump(config, file, indent=2)
 PYTHON
 
+    grep -q "<release version=\"$VERSION\"" "packaging/$ID.metainfo.xml" \
+        || { echo "packaging/$ID.metainfo.xml has no release $VERSION: add it to its <releases>" >&2; exit 1; }
     mkdir -p "$STAGE/usr/bin" "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/256x256/apps" \
-        "$STAGE/usr/share/licenses/digisensus-recorder"
+        "$STAGE/usr/share/licenses/digisensus-recorder" "$STAGE/usr/share/metainfo"
+    cp "packaging/$ID.metainfo.xml" "$STAGE/usr/share/metainfo/$ID.metainfo.xml"
     cp packaging/AppRun "$STAGE/AppRun"
     cp packaging/$ID.desktop "$STAGE/$ID.desktop"
     echo "X-AppImage-Version=$VERSION" >> "$STAGE/$ID.desktop"

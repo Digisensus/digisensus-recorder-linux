@@ -78,7 +78,7 @@ RID=linux-x64 ./package.sh
 RID=linux-arm64 ./package.sh
 ```
 
-This writes `dist/Digisensus-Recorder-<version>-<build>-linux-<arch>.AppImage`. It needs `mksquashfs` (squashfs-tools), or Docker to run it in, and downloads the AppImage runtime from the [AppImage project](https://github.com/AppImage/type2-runtime), checking it against the SHA-256 written in the script. The AppImage carries .NET and ICU; it uses the system's X11 libraries, fontconfig and `libpulse`.
+This writes `dist/Digisensus-Recorder-<version>-<build>-x86_64.AppImage` (or `-aarch64`), with the description and screenshots that software catalogues show in `usr/share/metainfo` (`packaging/com.digisensus.recorder.metainfo.xml`, which needs an entry for each release). It needs `mksquashfs` (squashfs-tools), or Docker to run it in, and downloads the AppImage runtime from the [AppImage project](https://github.com/AppImage/type2-runtime), checking it against the SHA-256 written in the script. The AppImage carries .NET and ICU; it uses the system's X11 libraries, fontconfig and `libpulse`.
 
 Started from an AppImage, the app writes a launcher into `~/.local/share/applications`, its icon, and a `recorder` command into `~/.local/bin`, all pointing at the AppImage file wherever it is. It leaves launchers and commands it did not write alone.
 

@@ -56,7 +56,7 @@ jobs:
       - name: The AppImage runs
         if: matrix.rid == 'linux-x64'
         run: |
-          usage="$(APPIMAGE_EXTRACT_AND_RUN=1 dist/Digisensus-Recorder-*-linux-x64.AppImage recorder 2>&1 || true)"
+          usage="$(APPIMAGE_EXTRACT_AND_RUN=1 dist/Digisensus-Recorder-*-x86_64.AppImage recorder 2>&1 || true)"
           echo "$usage"
           grep -q "Usage: recorder" <<< "$usage"
 
