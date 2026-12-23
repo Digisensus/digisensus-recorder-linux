@@ -52,6 +52,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.7.0" date="2026-12-23">
+      <description>
+        <p>You choose which apps are recorded. Known call apps and web meetings start by themselves, a YouTube video or a Google voice search never does, and the app asks once about any other app that uses the microphone. Every choice is in Settings.</p>
+      </description>
+    </release>
     <release version="1.6.1" date="2026-12-02">
       <description>
         <p>The AppImage carries its description and screenshots for software catalogues, and its file is named by processor (x86_64, aarch64). A copy installed by a package reports which one, and leaves updating to it.</p>
