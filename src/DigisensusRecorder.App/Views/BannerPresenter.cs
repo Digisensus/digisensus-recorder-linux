@@ -11,6 +11,10 @@ namespace DigisensusRecorder.App;
 public sealed record Banner(string Glyph, string Tint, string Title, string Detail, string? Button = null, Action? Action = null)
 {
     public int DetailLines { get; init; } = 1;
+
+    public string? SecondButton { get; init; }
+
+    public Action? SecondAction { get; init; }
 }
 
 public sealed class BannerPresenter : INotifier
@@ -123,6 +127,8 @@ public sealed class BannerPresenter : INotifier
             FontWeight = FontWeight.SemiBold,
             Foreground = Palette.Brush("Ink"),
             TextTrimming = TextTrimming.CharacterEllipsis,
+            TextWrapping = banner.DetailLines > 1 ? TextWrapping.Wrap : TextWrapping.NoWrap,
+            MaxLines = 2,
         });
         text.Children.Add(new TextBlock
         {
@@ -134,6 +140,24 @@ public sealed class BannerPresenter : INotifier
             MaxLines = banner.DetailLines,
             Margin = new Thickness(0, 2, 0, 0),
         });
+        if (banner.SecondButton is { } secondTitle)
+        {
+            var second = new Button
+            {
+                Theme = Themed("LinkButton"),
+                Content = secondTitle,
+                FontSize = 11,
+                FontWeight = FontWeight.SemiBold,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left,
+                Margin = new Thickness(0, 5, 0, 0),
+            };
+            second.Click += (_, _) =>
+            {
+                banner.SecondAction?.Invoke();
+                Dismiss();
+            };
+            text.Children.Add(second);
+        }
         row.Children.Add(text);
 
         return new Border

@@ -1,3 +1,5 @@
+using DigisensusRecorder.Core;
+
 namespace DigisensusRecorder.Capture;
 
 public abstract record AudioSource
@@ -7,7 +9,10 @@ public abstract record AudioSource
     public sealed record SystemAudio : AudioSource;
 }
 
-public sealed record DetectedCall(string Label, AudioSource Source);
+public sealed record DetectedCall(CallIdentity Identity, AudioSource Source)
+{
+    public string Label => Identity.Name;
+}
 
 public static class CallDetector
 {
@@ -47,58 +52,72 @@ public static class CallDetector
         new("vivaldi-bin", "Vivaldi", IsBrowser: true),
     ];
 
-    private static readonly (string Keyword, string Label)[] WebMeetings =
-    [
-        ("Meet", "Meet"), ("Zoom", "Zoom"), ("Microsoft Teams", "Teams"), ("Whereby", "Whereby"),
-        ("Jitsi", "Jitsi"), ("Webex", "Webex"), ("Slack", "Slack"), ("Discord", "Discord"),
-    ];
+    private static readonly HashSet<string> SystemPrograms = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "pipewire", "pipewire-pulse", "wireplumber", "pulseaudio", "pavucontrol", "pavucontrol-qt", "pwvucontrol", "easyeffects",
+        "gnome-shell", "gnome-control-center", "gnome-sound-recorder", "plasmashell", "systemsettings", "speech-dispatcher",
+    };
 
-    public static DetectedCall? CurrentCall()
+    private static readonly HashSet<string> NamelessStreams = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "", "Playback", "RecordStream", "AudioStream",
+    };
+
+    private static readonly WebCalls Web = new();
+
+    public static bool IsBrowser(string key) => KnownApps.Any(app => app.IsBrowser && app.Label == key);
+
+    public static IReadOnlyList<DetectedCall> CurrentCalls()
     {
         var recording = MicrophoneUse.Recording();
-        if (recording.Count == 0) return null;
-
-        if (Environment.GetEnvironmentVariable("DSREC_DETECT_PROCESS") is { Length: > 0 } test)
-        {
-            foreach (var session in recording)
-            {
-                if (SameBinary(session.Binary, test))
-                {
-                    return new DetectedCall("Test", new AudioSource.Application(session.ProcessId, session.Binary));
-                }
-            }
-        }
-
-        foreach (var session in recording)
-        {
-            if (KnownApps.FirstOrDefault(known => SameBinary(session.Binary, known.Binary)) is not { } app) continue;
-            var label = app.IsBrowser ? WebMeetingLabel(session.Binary, recording) ?? app.Label : app.Label;
-            return new DetectedCall(label, new AudioSource.Application(session.ProcessId, session.Binary));
-        }
-        return null;
+        if (recording.Count == 0) return [];
+        return [.. TestCalls(recording)
+            .Concat(recording.Select(session => CallIn(session, recording)).OfType<DetectedCall>())
+            .DistinctBy(call => call.Identity.Key)];
     }
 
-    public static string? LabelForWindowTitles(IEnumerable<string> titles)
-    {
-        var all = titles.ToList();
-        foreach (var (keyword, label) in WebMeetings)
-        {
-            if (all.Any(title => title.Contains(keyword, StringComparison.Ordinal))) return label;
-        }
-        return null;
-    }
+    public static string? LabelForWindowTitles(IEnumerable<string> titles) => WebCalls.MeetingIn(titles);
 
     public static IReadOnlyList<string> PageTitles(string binary) => BrowserTitles.Of(binary);
 
     internal static bool SameBinary(string name, string other) =>
         name.Length > 0 && string.Equals(name, other, StringComparison.OrdinalIgnoreCase);
 
-    private static string? WebMeetingLabel(string binary, IReadOnlyList<MicrophoneSession> recording)
+    internal static CallIdentity? UnknownApp(string binary, string applicationName) =>
+        binary.Length == 0 || SystemPrograms.Contains(binary)
+            ? null
+            : new CallIdentity(binary.ToLowerInvariant(), applicationName.Length > 0 ? applicationName : binary, binary, null);
+
+    internal static IReadOnlyList<string> PageTitlesAmong(IEnumerable<string> streamNames) =>
+        [.. streamNames.Where(name => !NamelessStreams.Contains(name))];
+
+    private static IEnumerable<DetectedCall> TestCalls(IReadOnlyList<MicrophoneSession> recording)
+    {
+        if (Environment.GetEnvironmentVariable("DSREC_DETECT_PROCESS") is not { Length: > 0 } test) return [];
+        return recording.Where(session => SameBinary(session.Binary, test))
+            .Select(session => Call(new CallIdentity("Test", "Test", session.Binary, RecordingChoice.Record), session));
+    }
+
+    private static DetectedCall? CallIn(MicrophoneSession session, IReadOnlyList<MicrophoneSession> recording)
+    {
+        if (KnownApps.FirstOrDefault(known => SameBinary(session.Binary, known.Binary)) is not { } app)
+        {
+            return UnknownApp(session.Binary, session.ApplicationName) is { } unknown ? Call(unknown, session) : null;
+        }
+        return Call(app.IsBrowser
+            ? Web.Identify(app.Label, session.Binary, TitlesOf(session.Binary, recording), DateTimeOffset.Now)
+            : new CallIdentity(app.Label, app.Label, session.Binary, RecordingChoice.Record), session);
+    }
+
+    private static DetectedCall Call(CallIdentity identity, MicrophoneSession session) =>
+        new(identity, new AudioSource.Application(session.ProcessId, session.Binary));
+
+    private static IReadOnlyList<string> TitlesOf(string binary, IReadOnlyList<MicrophoneSession> recording)
     {
         var streams = recording.Where(session => SameBinary(session.Binary, binary)).Select(session => session.MediaName)
             .Concat(PulseConnection.Shared.PlaybackStreams()
                 .Where(stream => SameBinary(stream.Binary, binary))
                 .Select(stream => stream.MediaName));
-        return LabelForWindowTitles(streams) ?? LabelForWindowTitles(BrowserTitles.Of(binary));
+        return [.. PageTitlesAmong(streams), .. BrowserTitles.Of(binary)];
     }
 }

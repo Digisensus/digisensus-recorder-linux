@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="$(Shared)DigisensusRecorder.Audio/DigisensusRecorder.Audio.csproj" />
+    <ProjectReference Include="$(Shared)DigisensusRecorder.Core/DigisensusRecorder.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -23,6 +23,7 @@ public sealed class TrayIcon : IDisposable
     private readonly Shell.TrayIcon icon;
     private readonly NativeMenuItem state = new() { IsEnabled = false };
     private readonly NativeMenuItem record = new();
+    private readonly NativeMenuItem neverRecord = new();
     private readonly NativeMenuItem inbox = new();
     private readonly NativeMenuItem update = new();
     private readonly Action showMenuLater;
@@ -38,12 +39,14 @@ public sealed class TrayIcon : IDisposable
         this.updates = updates;
 
         record.Click += (_, _) => recorder.Toggle();
+        neverRecord.Click += (_, _) => recorder.NeverRecordCurrentCall(discarding: false);
         inbox.Click += (_, _) => openMessages();
         update.Click += (_, _) => updates.InstallNow();
         var menu = new NativeMenu();
         menu.Opening += (_, _) => ShowMenu();
         menu.Items.Add(state);
         menu.Items.Add(record);
+        menu.Items.Add(neverRecord);
         menu.Items.Add(new NativeMenuItemSeparator());
         menu.Items.Add(Item(L.T("Open Digisensus Recorder"), openApp));
         menu.Items.Add(inbox);
@@ -88,7 +91,7 @@ public sealed class TrayIcon : IDisposable
     private void RecorderChanged(object? sender, PropertyChangedEventArgs change)
     {
         if (change.PropertyName is nameof(RecorderModel.IsRecording) or nameof(RecorderModel.AutoRecord) or nameof(RecorderModel.RecordingName)
-            or nameof(RecorderModel.IsBusy))
+            or nameof(RecorderModel.IsBusy) or nameof(RecorderModel.NeverRecordLabel))
         {
             ShowState();
         }
@@ -111,6 +114,8 @@ public sealed class TrayIcon : IDisposable
         state.Header = StateText(recorder.IsRecording, recorder.AutoRecord, recorder.RecordingName);
         record.Header = recorder.IsRecording ? L.T("Stop") : L.T("Record");
         record.IsEnabled = !recorder.IsBusy;
+        neverRecord.Header = recorder.NeverRecordLabel;
+        neverRecord.IsVisible = recorder.NeverRecordLabel is not null;
         var unread = messages.UnreadCount;
         inbox.Header = unread > 0 ? L.T("Messages ({0} new)", unread) : L.T("Messages");
         inbox.IsVisible = messages.Messages.Count > 0;

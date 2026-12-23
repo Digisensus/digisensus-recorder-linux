@@ -54,10 +54,10 @@ static int Detect(string[] args)
     var first = true;
     do
     {
-        var call = CallDetector.CurrentCall();
+        var call = CallDetector.CurrentCalls().FirstOrDefault();
         if (first || call != last)
         {
-            Console.WriteLine(call is null ? "no call" : $"call: {call.Label} from {call.Source}");
+            Console.WriteLine(call is null ? "no call" : $"call: {call.Label} ({call.Identity.Usual?.ToString() ?? "Ask"}) from {call.Source}");
             last = call;
             first = false;
         }
@@ -111,7 +111,7 @@ static int Repeat(string[] args)
         var at = $"{clock.Elapsed.TotalSeconds,5:0.0} s round {round}:";
         try
         {
-            var call = CallDetector.CurrentCall();
+            var call = CallDetector.CurrentCalls().FirstOrDefault();
             var microphones = Microphones.All();
             Console.WriteLine($"{at} {microphones.Count} microphone(s), {(call is null ? "no call" : $"call {call.Label}")}");
             using var engine = new CaptureEngine();

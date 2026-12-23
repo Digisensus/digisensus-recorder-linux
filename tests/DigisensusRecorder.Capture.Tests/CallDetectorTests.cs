@@ -18,4 +18,19 @@ public class CallDetectorTests
         Assert.Null(CallDetector.LabelForWindowTitles(["Inbox - Chromium", "Playback", "RecordStream"]));
         Assert.Null(CallDetector.LabelForWindowTitles([]));
     }
+
+    [Fact]
+    public void AProgramThatIsNotKnownIsNamedByItsStream()
+    {
+        Assert.Equal(new Core.CallIdentity("talkapp", "Talk", "TalkApp", null), CallDetector.UnknownApp("TalkApp", "Talk"));
+        Assert.Equal("obs", CallDetector.UnknownApp("obs", "")?.Name);
+        Assert.Null(CallDetector.UnknownApp("wireplumber", "WirePlumber"));
+        Assert.Null(CallDetector.UnknownApp("", "Talk"));
+    }
+
+    [Fact]
+    public void StreamsWithoutAPageTitleSayNothingAboutTheWebsite()
+    {
+        Assert.Equal(["ChatGPT"], CallDetector.PageTitlesAmong(["Playback", "RecordStream", "ChatGPT", ""]));
+    }
 }

@@ -62,6 +62,35 @@
                 </app:DividedStack>
             </Border>
 
+            <StackPanel IsVisible="{Binding Recorder.AutoRecord}">
+                <TextBlock Classes="SectionTitle" Text="{app:T 'Apps and websites'}" />
+                <Border Classes="Card">
+                    <StackPanel>
+                        <app:SettingsRow Title="{app:T 'New apps and websites'}"
+                                         Detail="{app:T 'The first time one that isn\'t a known call app uses the microphone.'}">
+                            <ComboBox MinWidth="150" VerticalAlignment="Center" ItemsSource="{Binding AppRules.Policies}"
+                                      SelectedIndex="{Binding AppRules.PolicyIndex}" AutomationProperties.Name="{app:T 'New apps and websites'}" />
+                        </app:SettingsRow>
+                        <ItemsControl ItemsSource="{Binding AppRules.Rows}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="app:AppRuleRow">
+                                    <Border BorderBrush="{DynamicResource Palette.Border}" BorderThickness="0,1,0,0">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Left" Classes="Icon" Text="{Binding Symbol}" FontSize="16"
+                                                       Margin="16,0,0,0" VerticalAlignment="Center" />
+                                            <app:SettingsRow Title="{Binding Name}" Detail="{Binding Detail}">
+                                                <ComboBox MinWidth="150" VerticalAlignment="Center" ItemsSource="{Binding Choices}"
+                                                          SelectedIndex="{Binding ChoiceIndex}" AutomationProperties.Name="{Binding Name}" />
+                                            </app:SettingsRow>
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
             <TextBlock Classes="SectionTitle" Text="{app:T 'Storage &amp; permissions'}" />
             <Border Classes="Card">
                 <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
