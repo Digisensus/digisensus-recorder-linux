@@ -8,8 +8,8 @@
     <Company>Digisensus</Company>
     <Product>Digisensus Recorder</Product>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <Version>1.7.0</Version>
-    <AppBuild>3</AppBuild>
+    <Version>1.7.2</Version>
+    <AppBuild>4</AppBuild>
     <Shared>$(MSBuildThisFileDirectory)shared/src/</Shared>
   </PropertyGroup>
 </Project>

@@ -52,6 +52,11 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.7.2" date="2026-12-30">
+      <description>
+        <p>Submit Calls sends recordings to your own endpoint, by themselves or when you press Submit. Recordings sound better: 64 kbps by default, and you can choose 32 to 256.</p>
+      </description>
+    </release>
     <release version="1.7.0" date="2026-12-23">
       <description>
         <p>You choose which apps are recorded. Known call apps and web meetings start by themselves, a YouTube video or a Google voice search never does, and the app asks once about any other app that uses the microphone. Every choice is in Settings.</p>
