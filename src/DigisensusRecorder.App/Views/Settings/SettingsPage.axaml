@@ -17,6 +17,8 @@
                                  IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.General}}" />
                     <RadioButton Classes="Segment" Content="{app:T 'Transcription &amp; AI'}"
                                  IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.AI}}" />
+                    <RadioButton Classes="Segment" Content="{app:T 'Submit Calls'}"
+                                 IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.Submission}}" />
                     <RadioButton Classes="Segment" Content="{app:T 'Advanced'}"
                                  IsChecked="{Binding Tab, Converter={StaticResource IsValue}, ConverterParameter={x:Static app:SettingsTab.Advanced}}" />
                     <RadioButton Classes="Segment" Content="{app:T 'License'}"
@@ -31,6 +33,9 @@
             </Panel>
             <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.AI}}">
                 <app:AISettingsPane DataContext="{Binding AI}" />
+            </Panel>
+            <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.Submission}}">
+                <app:SubmissionSettingsPane DataContext="{Binding Submission}" />
             </Panel>
             <Panel IsVisible="{Binding Tab, Converter={StaticResource ShownIfValue}, ConverterParameter={x:Static app:SettingsTab.Advanced}}">
                 <app:AdvancedSettingsPane x:Name="AdvancedPane" DataContext="{Binding Advanced}" />

@@ -356,6 +356,8 @@ public partial class CallDetailView : UserControl
 
     private void RunOffer(object? sender, RoutedEventArgs e) => Detail.RunOffer();
 
+    private void Submit(object? sender, RoutedEventArgs e) => Detail.Parent.Submit(Detail.Recording);
+
     private void ShowMore(object? sender, RoutedEventArgs e) => OpenBelow(More, RecordingMenu.Build(Detail.Parent, Detail.Recording));
 
     private static void OpenBelow(Button button, ContextMenu menu)

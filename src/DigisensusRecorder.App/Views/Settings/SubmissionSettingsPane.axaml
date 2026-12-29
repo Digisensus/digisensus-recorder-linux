@@ -1,0 +1,99 @@
+<UserControl x:Class="DigisensusRecorder.App.SubmissionSettingsPane"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:app="using:DigisensusRecorder.App"
+             x:DataType="app:SubmissionSettingsViewModel">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+        <StackPanel MaxWidth="760" Margin="24,20,24,24">
+
+            <Border Classes="Card">
+                <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                    <app:SettingsRow Title="{app:T 'Submit calls to your endpoint'}" Detail="{app:T 'Adds a Submit button to every call.'}">
+                        <CheckBox Classes="Switch" IsChecked="{Binding IsEnabled}" AutomationProperties.Name="{app:T 'Submit calls to your endpoint'}" />
+                    </app:SettingsRow>
+                    <app:SettingsRow Title="{app:T 'Submit new calls automatically'}" IsVisible="{Binding IsEnabled}"
+                                     Detail="{app:T 'Sends the audio of every new recording to your endpoint when the call ends. Telling others is up to you.'}">
+                        <CheckBox Classes="Switch" IsChecked="{Binding SubmitsNewCalls}" IsEnabled="{Binding CanSubmitNewCalls}"
+                                  AutomationProperties.Name="{app:T 'Submit new calls automatically'}" />
+                    </app:SettingsRow>
+                </app:DividedStack>
+            </Border>
+
+            <StackPanel IsVisible="{Binding IsEnabled}">
+                <TextBlock Classes="SectionTitle" Text="{app:T 'Endpoint'}" />
+                <Border Classes="Card">
+                    <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                        <app:SettingsRow Title="{app:T 'Address'}">
+                            <Panel Width="400">
+                                <TextBox x:Name="Address" Classes="SettingsField" Text="{Binding Endpoint}"
+                                         LostFocus="CommitEndpoint" KeyDown="CommitEndpointOnEnter"
+                                         AutomationProperties.Name="{app:T 'Address'}" />
+                                <TextBlock Classes="Prompt" Text="https://example.com/api/v1/conversations"
+                                           IsVisible="{Binding #Address.Text, Converter={StaticResource Hidden}}" />
+                            </Panel>
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{app:T 'Bearer token'}"
+                                         Detail="{app:T 'Optional. Cleared when the address changes to another server.'}">
+                            <app:KeyBox Width="400" Password="{Binding Token}" Prompt="{app:T 'Optional'}" />
+                        </app:SettingsRow>
+                        <Border Padding="16,10" IsVisible="{Binding SendsTokenInTheClear}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Warning}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}"
+                                           Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{app:T 'Warning: this address is http, so the API key travels unencrypted.'}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </app:DividedStack>
+                </Border>
+
+                <TextBlock Classes="SectionTitle" Text="{app:T 'JSON data'}" />
+                <Border Classes="Card">
+                    <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                        <TextBox x:Name="Payload" Classes="PlainTextBox" Text="{Binding Payload}" AcceptsReturn="True" Height="220"
+                                 Margin="16,12" FontFamily="DejaVu Sans Mono, Liberation Mono, Noto Sans Mono, monospace" FontSize="13" FlowDirection="LeftToRight"
+                                 VerticalContentAlignment="Top"
+                                 AutomationProperties.Name="{app:T 'JSON data'}" />
+                        <DockPanel Margin="16,10">
+                            <Button DockPanel.Dock="Left" Classes="SoftButton" Content="{app:T 'Insert Call Time'}" Click="InsertCallTime" />
+                            <Button DockPanel.Dock="Left" Classes="SoftButton" Content="{app:T 'Insert App Name'}" Click="InsertAppName" Margin="8,0,16,0" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding PayloadIsInvalid}">
+                                <TextBlock Classes="Icon" Text="{x:Static app:Glyph.Warning}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}"
+                                           Margin="0,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{app:T 'This isn\'t a valid JSON object.'}" FontSize="12" Foreground="{DynamicResource Palette.RecordInk}"
+                                           TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DockPanel>
+                    </app:DividedStack>
+                </Border>
+                <TextBlock Classes="RowDetail" Margin="16,6,16,0"
+                           Text="{app:T 'Sent with every call. Put the call time and the app\'s name where your endpoint expects them.'}" />
+
+                <TextBlock Classes="SectionTitle" Text="{app:T 'Format'}" />
+                <Border Classes="Card">
+                    <app:DividedStack DividerBrush="{DynamicResource Palette.Border}">
+                        <app:SettingsRow Title="{app:T 'Send the data as'}">
+                            <ComboBox Classes="PopUp" SelectedValueBinding="{Binding Id, DataType=app:PopUpEntry}"
+                                      MinWidth="280" ItemsSource="{Binding Formats}" SelectedValue="{Binding Format}"
+                                      AutomationProperties.Name="{app:T 'Send the data as'}" />
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{app:T 'Name of the JSON field'}" IsVisible="{Binding SendsWholeJSON}">
+                            <TextBox Classes="SettingsField" Width="400" Text="{Binding JSONField}"
+                                     AutomationProperties.Name="{app:T 'Name of the JSON field'}" />
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{app:T 'Name of the audio field'}">
+                            <TextBox Classes="SettingsField" Width="400" Text="{Binding FileField}"
+                                     AutomationProperties.Name="{app:T 'Name of the audio field'}" />
+                        </app:SettingsRow>
+                        <app:SettingsRow Title="{app:T 'Largest file, MB'}"
+                                         Detail="{app:T 'Longer calls are sent as a smaller copy. The recording itself doesn\'t change.'}">
+                            <TextBox Classes="SettingsField" Width="100" Text="{Binding LargestFile}"
+                                     AutomationProperties.Name="{app:T 'Largest file, MB'}" />
+                        </app:SettingsRow>
+                    </app:DividedStack>
+                </Border>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
